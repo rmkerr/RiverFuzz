@@ -14,9 +14,9 @@
   "keywords": [],
   "author": {
     "name": "Max Kerr",
-    "email": "richard.kerr@microsoft.com"
+    "email": "maxrmk@gmail.com"
   },
-  "license": "MIT",
+  "license": "None",
   "config": {
     "forge": {
       "packagerConfig": {},
