@@ -1,8 +1,6 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import * as ReactDOM from 'react-dom/client';
 
-function render() {
-  ReactDOM.render(<h2>Hello from React!</h2>, document.body);
-}
-
-render();
+const container = document.getElementById('app');
+const root = ReactDOM.createRoot(container!); // createRoot(container!) if you use TypeScript
+root.render(<h2>Hello from React!</h2>);
