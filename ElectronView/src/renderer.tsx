@@ -26,5 +26,12 @@
  * ```
  */
 
+// Boilerplate that just imports and runs the app component.
 import './index.css';
-import './app'
+import * as React from 'react';
+import * as ReactDOM from 'react-dom/client';
+import App from './app';
+
+const container = document.getElementById('app');
+const root = ReactDOM.createRoot(container!); // createRoot(container!) if you use TypeScript
+root.render(<App></App>);

@@ -1,6 +1,27 @@
-import * as React from 'react';
-import * as ReactDOM from 'react-dom/client';
+import React from 'react'
+import { MemoryRouter as Router, Routes, Route } from 'react-router-dom';
+//import './App.css';
 
-const container = document.getElementById('app');
-const root = ReactDOM.createRoot(container!); // createRoot(container!) if you use TypeScript
-root.render(<h2>Hello from React!</h2>);
+const Hello = () => {
+  return (
+    <div>
+      <div className="Hello">
+        {/* <img width="200" alt="icon" src={icon} /> */}
+      </div>
+      <h1>Hello component</h1>
+      <div className="Hello">
+        
+      </div>
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Hello />} />
+      </Routes>
+    </Router>
+  );
+}
