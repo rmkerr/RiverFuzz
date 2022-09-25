@@ -25,19 +25,20 @@ namespace Fuzz
         {
             string fuzzerConfig = System.IO.File.ReadAllText(@"fuzz.json");
             JObject config = JObject.Parse(fuzzerConfig);
-            
-            await Fuzz(config);
+
+            //await Fuzz(config);
+            Fuzz(config).Wait(); // sync over async blah blah blah
         }
 
         public static async Task Fuzz(JObject config)
         {
             // Set up a database connection to store the results.
             // TODO: Move this hardcoded connection string to a config file.
-            FuzzerRepository databaseHelper = new FuzzerRepository("Server=db;Database=riverfuzz;Port=5432;User Id=postgres;Password='3r!T8*Qb8YNFlG8Eb8u';");
-            if (config.Value<bool?>("ResetDatabase") ?? false)
-            {
-                databaseHelper.InitializeDatabase();
-            }
+            // FuzzerRepository databaseHelper = new FuzzerRepository("Server=db;Database=riverfuzz;Port=5432;User Id=postgres;Password='3r!T8*Qb8YNFlG8Eb8u';");
+            // if (config.Value<bool?>("ResetDatabase") ?? false)
+            // {
+            //     databaseHelper.InitializeDatabase();
+            // }
 
             // Set up HttpClient.
             HttpClientHandler handler = new HttpClientHandler();
@@ -69,13 +70,16 @@ namespace Fuzz
             generators.Add(new BestKnownMatchGenerator());
             generators.Add(new RemoveTokenGenerator(5));
 
-            List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
-            generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
+            //List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
+            //generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
 
             // Parse the list of endpoints we should include in this run, then load them.
-            DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
-            List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
-            List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
+            // DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
+            //List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
+            //List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
+            TextCaptureParse textCaptureParse = new TextCaptureParse();
+            List<KnownEndpoint> endpoints = textCaptureParse.LoadRequestsFromDirectory(
+                "/Users/mkerr/Projects/RiverFuzz/Resources", config.Value<string>("Target"));
 
             // Add the endpoints to the population and set up bucketers.
             PopulationManager population = new PopulationManager();
@@ -87,7 +91,7 @@ namespace Fuzz
                 // If the endpoint is not already in the database, add it.
                 if (endpoint.Request.Id == null)
                 {
-                    databaseHelper.AddEndpoint(KnownEndpointEntity.FromRequest(endpoint.Request));
+                    // databaseHelper.AddEndpoint(KnownEndpointEntity.FromRequest(endpoint.Request));
                 }
             }
 
@@ -96,7 +100,7 @@ namespace Fuzz
             runInfo.name = config.Value<string?>("RunName") ?? "Untitled Fuzzer Run";
             runInfo.start_time = DateTime.Now;
             runInfo.end_time = DateTime.MaxValue;
-            databaseHelper.AddFuzzerRun(runInfo);
+            // databaseHelper.AddFuzzerRun(runInfo);
 
             // TimeSpan used to stop the fuzzer.
             TimeSpan timeLimit = TimeSpan.FromMinutes(config.Value<int>("ExecutionTime"));
@@ -173,29 +177,33 @@ namespace Fuzz
                 generationStopwatch.Stop();
                 Console.WriteLine($"Generation {generation} completed in {generationStopwatch.ElapsedMilliseconds}ms");
 
-                FuzzerGenerationEntity genEntity = new FuzzerGenerationEntity {
-                    population_size = population.Population.Count,
-                    run_position = generation,
-                    execution_time = generationStopwatch.Elapsed,
-                    executed_requests = requestCount,
-                    run_id = runInfo.id.Value
-                };
-                databaseHelper.AddFuzzerGeneration(genEntity);
+                // FuzzerGenerationEntity genEntity = new FuzzerGenerationEntity
+                // {
+                //     population_size = population.Population.Count,
+                //     run_position = generation,
+                //     execution_time = generationStopwatch.Elapsed,
+                //     executed_requests = requestCount,
+                //     run_id = runInfo.id.Value
+                // };
+                // databaseHelper.AddFuzzerGeneration(genEntity);
 
                 Console.WriteLine($"Population size: {population.Population.Count}");
                 Console.WriteLine($"Requests per second: {requestCount / generationStopwatch.Elapsed.TotalSeconds}");
             }
 
             runInfo.end_time = DateTime.Now;
-            databaseHelper.UpdateFuzzerRunEndTime(runInfo);
+            // databaseHelper.UpdateFuzzerRunEndTime(runInfo);
 
             foreach (RequestSequence sequence in population.Population)
             {
                 Response? finalResponse = sequence.GetLastResponse();
                 if (finalResponse != null)
                 {
-                    await databaseHelper.AddRequestSequence(sequence, runInfo);
-                }     
+                    // await databaseHelper.AddRequestSequence(sequence, runInfo);
+                    Console.WriteLine(finalResponse.Status);
+                    Console.WriteLine(finalResponse.Content.Take(500).ToArray());
+
+                }
             }
         }
     }
