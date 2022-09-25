@@ -77,8 +77,8 @@ namespace Fuzz
             // DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
             //List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
             //List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
-            TextCaptureParse textCaptureParse = new TextCaptureParse();
-            List<KnownEndpoint> endpoints = textCaptureParse.LoadRequestsFromDirectory(
+            BurpCaptureParse captureParse = new BurpCaptureParse();
+            List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
                 "/Users/mkerr/Projects/RiverFuzz/Resources", config.Value<string>("Target"));
 
             // Add the endpoints to the population and set up bucketers.
