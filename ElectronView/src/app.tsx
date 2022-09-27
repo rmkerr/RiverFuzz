@@ -1,5 +1,6 @@
 import React from 'react'
 import { MemoryRouter as Router, Routes, Route } from 'react-router-dom';
+import { Button } from 'antd';
 //import './App.css';
 
 const Hello = () => {
@@ -9,9 +10,7 @@ const Hello = () => {
         {/* <img width="200" alt="icon" src={icon} /> */}
       </div>
       <h1>Hello component</h1>
-      <div className="Hello">
-        
-      </div>
+      <Button type="dashed">Test Button</Button>
     </div>
   );
 };
