@@ -2,21 +2,22 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {  Menu } from 'antd';
 import { AimOutlined, DeploymentUnitOutlined } from '@ant-design/icons';
-import './sidebar.module.css'
+
+import styles from './Sidebar.module.css'
 
 const items = [
     {
       label: (
-        <Link to="/">Hello1</Link>
+        <Link to="/"></Link>
       ),
-      icon: <AimOutlined />,
+      icon: <AimOutlined style={{ fontSize: '32px' }} />,
       key: 'hello1',
     },
     {
       label: (
-        <Link to="/hello">Hello2</Link>
+        <Link to="/hello"></Link>
       ),
-      icon: <DeploymentUnitOutlined />,
+      icon: <DeploymentUnitOutlined style={{ fontSize: '32px' }} />,
       key: 'hello2',
     },
   ];
@@ -24,6 +25,6 @@ const items = [
 export default function Sidebar() {
     const [current, setCurrent] = useState('mail');
     return (
-        <Menu selectedKeys={[current]} theme="light" mode="inline" items={items} />
+        <Menu selectedKeys={[current]} mode="inline" theme='dark' items={items} />
     );
 }

@@ -1,8 +1,9 @@
 import React from 'react';
 import { MemoryRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout, Button } from 'antd';
-import './app.module.css'
 import Sidebar from './components/sidebar';
+
+import styles from './App.module.css';
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -28,29 +29,11 @@ export default function App() {
   return (
 <Router>
 <Layout hasSider>
-  <Sider theme='light'
-    style={{
-      overflow: 'auto',
-      height: '100vh',
-      position: 'fixed',
-      left: 0,
-      top: 0,
-      bottom: 0,
-    }}
-  >
+  <Sider width={80} className={styles.sider} theme="dark">
     <div className="logo" />
     <Sidebar></Sidebar>
   </Sider>
-<Layout
-  style={{
-    marginLeft: 200,
-  }}
->
-  <Header
-    style={{
-      padding: 0,
-    }}
-  />
+<Layout>
   <Content
     style={{
       margin: '24px 16px 0',
@@ -63,8 +46,6 @@ export default function App() {
         <Route path="/hello" element={<Hello2 />} />
       </Routes>
   </Content>
-  <Footer>
-  </Footer>
 </Layout>
 </Layout>
 </Router>
