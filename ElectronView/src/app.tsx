@@ -1,16 +1,14 @@
-import React, { useState } from 'react';
-import { MemoryRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { Button, Menu } from 'antd';
-import { AppstoreOutlined, MailOutlined, SettingOutlined } from '@ant-design/icons';
+import React from 'react';
+import { MemoryRouter as Router, Routes, Route } from 'react-router-dom';
+import { Layout, Button } from 'antd';
 import './app.module.css'
 import Sidebar from './components/sidebar';
+
+const { Header, Content, Footer, Sider } = Layout;
 
 const Hello1 = () => {
   return (
     <div>
-      <div className="Hello">
-        {/* <img width="200" alt="icon" src={icon} /> */}
-      </div>
       <h1>Hello component</h1>
       <Button type="dashed">Test Button</Button>
     </div>
@@ -20,9 +18,6 @@ const Hello1 = () => {
 const Hello2 = () => {
   return (
     <div>
-      <div className="Hello">
-        {/* <img width="200" alt="icon" src={icon} /> */}
-      </div>
       <h1>Hello2 component</h1>
       <Button type="dashed">Test Button</Button>
     </div>
@@ -31,12 +26,47 @@ const Hello2 = () => {
 
 export default function App() {
   return (
-    <Router>
-      <Sidebar></Sidebar>
+<Router>
+<Layout hasSider>
+  <Sider theme='light'
+    style={{
+      overflow: 'auto',
+      height: '100vh',
+      position: 'fixed',
+      left: 0,
+      top: 0,
+      bottom: 0,
+    }}
+  >
+    <div className="logo" />
+    <Sidebar></Sidebar>
+  </Sider>
+<Layout
+  style={{
+    marginLeft: 200,
+  }}
+>
+  <Header
+    style={{
+      padding: 0,
+    }}
+  />
+  <Content
+    style={{
+      margin: '24px 16px 0',
+      overflow: 'initial',
+    }}
+  >
+    
       <Routes>
         <Route path="/" element={<Hello1 />} />
         <Route path="/hello" element={<Hello2 />} />
       </Routes>
-    </Router>
+  </Content>
+  <Footer>
+  </Footer>
+</Layout>
+</Layout>
+</Router>
   );
 }

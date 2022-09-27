@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {  Menu } from 'antd';
-import { AppstoreOutlined, MailOutlined, SettingOutlined } from '@ant-design/icons';
+import { AimOutlined, DeploymentUnitOutlined } from '@ant-design/icons';
 import './sidebar.module.css'
 
 const items = [
@@ -9,14 +9,14 @@ const items = [
       label: (
         <Link to="/">Hello1</Link>
       ),
-      icon: <SettingOutlined />,
+      icon: <AimOutlined />,
       key: 'hello1',
     },
     {
       label: (
         <Link to="/hello">Hello2</Link>
       ),
-      icon: <SettingOutlined />,
+      icon: <DeploymentUnitOutlined />,
       key: 'hello2',
     },
   ];
@@ -24,6 +24,6 @@ const items = [
 export default function Sidebar() {
     const [current, setCurrent] = useState('mail');
     return (
-        <Menu selectedKeys={[current]} mode="horizontal" items={items} />
+        <Menu selectedKeys={[current]} theme="light" mode="inline" items={items} />
     );
 }
