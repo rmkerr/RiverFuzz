@@ -3,26 +3,9 @@ import { MemoryRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { Button, Menu } from 'antd';
 import { AppstoreOutlined, MailOutlined, SettingOutlined } from '@ant-design/icons';
 import './app.module.css'
-
-const items = [
-  {
-    label: (
-      <Link to="/">Hello1</Link>
-    ),
-    icon: <SettingOutlined />,
-    key: 'hello1',
-  },
-  {
-    label: (
-      <Link to="/hello">Hello2</Link>
-    ),
-    icon: <SettingOutlined />,
-    key: 'hello2',
-  },
-];
+import Sidebar from './components/sidebar';
 
 const Hello1 = () => {
-  const [current, setCurrent] = useState('mail');
   return (
     <div>
       <div className="Hello">
@@ -35,7 +18,6 @@ const Hello1 = () => {
 };
 
 const Hello2 = () => {
-  const [current, setCurrent] = useState('mail');
   return (
     <div>
       <div className="Hello">
@@ -48,10 +30,9 @@ const Hello2 = () => {
 };
 
 export default function App() {
-  const [current, setCurrent] = useState('mail');
   return (
     <Router>
-      <Menu selectedKeys={[current]} mode="horizontal" items={items} />
+      <Sidebar></Sidebar>
       <Routes>
         <Route path="/" element={<Hello1 />} />
         <Route path="/hello" element={<Hello2 />} />
