@@ -34,10 +34,10 @@ namespace Fuzz
         {
             // Set up a database connection to store the results.
             // TODO: Move this hardcoded connection string to a config file.
-            // FuzzerRepository databaseHelper = new FuzzerRepository("Server=db;Database=riverfuzz;Port=5432;User Id=postgres;Password='3r!T8*Qb8YNFlG8Eb8u';");
+            FuzzerRepository databaseHelper = new FuzzerRepository("");
             // if (config.Value<bool?>("ResetDatabase") ?? false)
             // {
-            //     databaseHelper.InitializeDatabase();
+            databaseHelper.InitializeDatabase();
             // }
 
             // Set up HttpClient.
