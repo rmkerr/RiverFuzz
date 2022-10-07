@@ -100,7 +100,7 @@ namespace Fuzz
             runInfo.name = config.Value<string?>("RunName") ?? "Untitled Fuzzer Run";
             runInfo.start_time = DateTime.Now;
             runInfo.end_time = DateTime.MaxValue;
-            // databaseHelper.AddFuzzerRun(runInfo);
+            databaseHelper.AddFuzzerRun(runInfo);
 
             // TimeSpan used to stop the fuzzer.
             TimeSpan timeLimit = TimeSpan.FromMinutes(config.Value<int>("ExecutionTime"));
@@ -177,29 +177,29 @@ namespace Fuzz
                 generationStopwatch.Stop();
                 Console.WriteLine($"Generation {generation} completed in {generationStopwatch.ElapsedMilliseconds}ms");
 
-                // FuzzerGenerationEntity genEntity = new FuzzerGenerationEntity
-                // {
-                //     population_size = population.Population.Count,
-                //     run_position = generation,
-                //     execution_time = generationStopwatch.Elapsed,
-                //     executed_requests = requestCount,
-                //     run_id = runInfo.id.Value
-                // };
-                // databaseHelper.AddFuzzerGeneration(genEntity);
+                FuzzerGenerationEntity genEntity = new FuzzerGenerationEntity
+                {
+                    population_size = population.Population.Count,
+                    run_position = generation,
+                    execution_time = generationStopwatch.Elapsed,
+                    executed_requests = requestCount,
+                    run_id = runInfo.id.Value
+                };
+                databaseHelper.AddFuzzerGeneration(genEntity);
 
                 Console.WriteLine($"Population size: {population.Population.Count}");
                 Console.WriteLine($"Requests per second: {requestCount / generationStopwatch.Elapsed.TotalSeconds}");
             }
 
             runInfo.end_time = DateTime.Now;
-            // databaseHelper.UpdateFuzzerRunEndTime(runInfo);
+            databaseHelper.UpdateFuzzerRunEndTime(runInfo);
 
             foreach (RequestSequence sequence in population.Population)
             {
                 Response? finalResponse = sequence.GetLastResponse();
                 if (finalResponse != null)
                 {
-                    // await databaseHelper.AddRequestSequence(sequence, runInfo);
+                    await databaseHelper.AddRequestSequence(sequence, runInfo);
                     Console.WriteLine(finalResponse.Status);
                     Console.WriteLine(finalResponse.Content.Take(500).ToArray());
 
