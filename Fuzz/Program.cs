@@ -34,7 +34,7 @@ namespace Fuzz
         {
             // Set up a database connection to store the results.
             // TODO: Move this hardcoded connection string to a config file.
-            FuzzerRepository databaseHelper = new FuzzerRepository("");
+            FuzzerRepository databaseHelper = new FuzzerRepository("Data Source=fuzzer.sqlite3");
             // if (config.Value<bool?>("ResetDatabase") ?? false)
             // {
             databaseHelper.InitializeDatabase();

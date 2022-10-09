@@ -23,7 +23,7 @@ namespace Database.Repositories
         internal override IDbConnection GetConnection()
         {
             //return new NpgsqlConnection(dbConnection);
-            return new SqliteConnection("Data Source=fuzzer.db");
+            return new SqliteConnection(dbConnection);
         }
     }
 }
