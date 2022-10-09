@@ -56,9 +56,9 @@ namespace Database
             using (IDbConnection conn = GetConnection())
             {
                 string sQuery = @"select  *,
-                                (SELECT MIN(id) FROM public.sequences sub WHERE sub.run_id = main.run_id AND sub.id > main.id) as next_id,
-                                (SELECT MAX(id) FROM public.sequences sub WHERE sub.run_id = main.run_id AND sub.id<main.id) as prev_id
-                                from public.sequences as main
+                                (SELECT MIN(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id > main.id) as next_id,
+                                (SELECT MAX(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id<main.id) as prev_id
+                                from sequences as main
                                 WHERE id = @ID";
                 conn.Open();
                 var result = await conn.QueryAsync<RequestSequenceEntity>(sQuery, new { ID = id });
@@ -71,9 +71,9 @@ namespace Database
             using (IDbConnection conn = GetConnection())
             {
                 string sQuery = @"select  *,
-                                (SELECT MIN(id) FROM public.sequences sub WHERE sub.run_id = main.run_id AND sub.id > main.id) as next_id,
-                                (SELECT MAX(id) FROM public.sequences sub WHERE sub.run_id = main.run_id AND sub.id<main.id) as prev_id
-                                from public.sequences as main
+                                (SELECT MIN(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id > main.id) as next_id,
+                                (SELECT MAX(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id<main.id) as prev_id
+                                from sequences as main
                                 WHERE id = @ID";
                 conn.Open();
                 var result = await conn.QueryAsync<RequestSequenceEntity>(sQuery, new { ID = id });
@@ -551,14 +551,15 @@ namespace Database
 
         public bool DatabaseInitialized()
         {
-            // using (var connection = GetConnection())
-            // {
-            //     connection.Open();
-            //     return connection.ExecuteScalar<bool>(@"SELECT EXISTS (
-            //        SELECT FROM information_schema.tables
-            //        WHERE  table_name = 'db_version'
-            //     );");
-            // }
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                return connection.ExecuteScalar<bool>(@"SELECT EXISTS (
+                   SELECT name FROM sqlite_master
+                   WHERE type='table' AND name='db_version'
+                );
+                ");
+            }
 
             return true;
         }
