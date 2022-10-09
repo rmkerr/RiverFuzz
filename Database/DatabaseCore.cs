@@ -551,14 +551,16 @@ namespace Database
 
         public bool DatabaseInitialized()
         {
-            using (var connection = GetConnection())
-            {
-                connection.Open();
-                return connection.ExecuteScalar<bool>(@"SELECT EXISTS (
-                   SELECT FROM information_schema.tables
-                   WHERE  table_name = 'db_version'
-                );");
-            }
+            // using (var connection = GetConnection())
+            // {
+            //     connection.Open();
+            //     return connection.ExecuteScalar<bool>(@"SELECT EXISTS (
+            //        SELECT FROM information_schema.tables
+            //        WHERE  table_name = 'db_version'
+            //     );");
+            // }
+
+            return true;
         }
 
         public void InitializeDatabase()
