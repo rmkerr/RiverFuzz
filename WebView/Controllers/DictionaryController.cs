@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
+
 using Database.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -13,7 +11,7 @@ using WebView.Models;
 
 namespace WebView.Controllers
 {
-    public class DictionaryController : Controller
+    public class DictionaryController : ControllerBase
     {
         private readonly ILogger<EndpointsController> _logger;
         private readonly IFuzzerRepository _endpointRepository;
@@ -22,11 +20,6 @@ namespace WebView.Controllers
         {
             _logger = logger;
             _endpointRepository = endpointRepo;
-        }
-
-        public IActionResult AddFromFile()
-        {
-            return View();
         }
 
         [HttpPost]
