@@ -2,6 +2,7 @@ import React from 'react';
 import { MemoryRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout, Button } from 'antd';
 import Sidebar from './components/sidebar';
+import Endpoint from './components/endpoint';
 
 import styles from './App.module.css';
 
@@ -21,6 +22,7 @@ const Hello2 = () => {
     <div>
       <h1>Hello2 component</h1>
       <Button type="dashed">Test Button</Button>
+      <Endpoint></Endpoint>
     </div>
   );
 };
