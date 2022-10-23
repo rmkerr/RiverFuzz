@@ -13,7 +13,7 @@ export default function Endpoint() {
     var results = client.endpoints.apiAllList().then(
           res => setState(res.data)
       )
-  })
+  }, [])
   
   return (
     <>
