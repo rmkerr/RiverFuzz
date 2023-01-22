@@ -86,6 +86,15 @@ namespace HttpTokenize
             return Responses[Responses.Count - 1];
         }
 
+        public Request? GetLastRequest()
+        {
+            if (Stages.Count == 0)
+            {
+                return null;
+            }
+            return Stages[Stages.Count - 1].Request;
+        }
+
         public List<Response>? GetResponses()
         {
             return Responses;
@@ -201,6 +210,12 @@ namespace HttpTokenize
                     sb.Append("\t\t" + sub.ToString() + "\n");
                 }
                 sb.Append("\t" + stage.Request.Method.ToString() + " " + stage.Request.Url.ToString() + "\n");
+            }
+            Response? finalResponse = GetLastResponse();
+            if (finalResponse != null)
+            {
+                sb.Append("\tResponse: " + finalResponse.Status + "\n");
+                sb.Append(finalResponse.Content.Take(150).ToArray());
             }
             return sb.ToString();
         }

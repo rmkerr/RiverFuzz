@@ -25,6 +25,7 @@ namespace Population
             Bucketers = new Dictionary<Request, IBucketer>();
             // AllKnownSequences = new Dictionary<Request, List<RequestSequence>>();
 
+            // We always need the option of starting from an empty sequence.
             Population.Add(new RequestSequence());
         }
 

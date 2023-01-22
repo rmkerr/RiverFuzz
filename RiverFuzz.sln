@@ -13,8 +13,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Generators", "Generators\Ge
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CaptureParse", "CaptureParse\CaptureParse.csproj", "{E3EFCB81-46CF-446B-87C6-B4C488C3E8AA}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebView", "WebView\WebView.csproj", "{83E7DC48-82D2-4F98-A116-6564DCE7378E}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Population", "PopulationManager\Population.csproj", "{71A194F4-3CF0-4664-90AC-2D3CFC48DD87}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Database", "Database\Database.csproj", "{6A73C1CA-1EC4-42C6-880C-67F573F35974}"
