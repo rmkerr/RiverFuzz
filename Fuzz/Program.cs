@@ -42,6 +42,7 @@ namespace Fuzz
                     }
                     if (o.RunFuzzing)
                     {
+                        config["Generations"] = o.Generations;
                         Fuzzer.Fuzz(config).Wait(); // sync over async blah blah blah
                         return;
                     }

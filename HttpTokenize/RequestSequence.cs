@@ -202,7 +202,6 @@ namespace HttpTokenize
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("RequestSequence\n");
             foreach (Stage stage in Stages)
             {
                 foreach (ISubstitution sub in stage.Substitutions)
@@ -214,8 +213,11 @@ namespace HttpTokenize
             Response? finalResponse = GetLastResponse();
             if (finalResponse != null)
             {
-                sb.Append("\tResponse: " + finalResponse.Status + "\n");
+                sb.Append("\tStatus code: " + finalResponse.Status + "\n");
+                sb.Append("\tSample Content: ");
                 sb.Append(finalResponse.Content.Take(150).ToArray());
+                if(finalResponse.Content.Length > 150)
+                    sb.Append("...");
             }
             return sb.ToString();
         }

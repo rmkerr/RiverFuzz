@@ -109,7 +109,6 @@ namespace HttpTokenize.Tokens
         {
             if (value.Any(c => c > 127))
             {
-                Console.WriteLine("WARNING: Removing Non-ASCII characters from header.");
                 return Encoding.ASCII.GetString(
                     Encoding.Convert(
                         Encoding.UTF8,

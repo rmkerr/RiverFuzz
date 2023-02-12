@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<!DOCTYPE items [
+<!ELEMENT items (item*)>
+<!ATTLIST items burpVersion CDATA "">
+<!ATTLIST items exportTime CDATA "">
+<!ELEMENT item (time, url, host, port, protocol, method, path, extension, request, status, responselength, mimetype, response, comment)>
+<!ELEMENT time (#PCDATA)>
+<!ELEMENT url (#PCDATA)>
+<!ELEMENT host (#PCDATA)>
+<!ATTLIST host ip CDATA "">
+<!ELEMENT port (#PCDATA)>
+<!ELEMENT protocol (#PCDATA)>
+<!ELEMENT method (#PCDATA)>
+<!ELEMENT path (#PCDATA)>
+<!ELEMENT extension (#PCDATA)>
+<!ELEMENT request (#PCDATA)>
+<!ATTLIST request base64 (true|false) "false">
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT responselength (#PCDATA)>
+<!ELEMENT mimetype (#PCDATA)>
+<!ELEMENT response (#PCDATA)>
+<!ATTLIST response base64 (true|false) "false">
+<!ELEMENT comment (#PCDATA)>
+]>
+<items burpVersion="2022.12.6" exportTime="Mon Jan 23 01:39:58 PST 2023">
+  <item>
+    <time>Mon Jan 23 01:27:01 PST 2023</time>
+    <url><![CDATA[http://100.117.194.67:3000/rest/user/security-question?email=sad]]></url>
+    <host ip="100.117.194.67">100.117.194.67</host>
+    <port>3000</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/rest/user/security-question?email=sad]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[R0VUIC9yZXN0L3VzZXIvc2VjdXJpdHktcXVlc3Rpb24/ZW1haWw9c2FkIEhUVFAvMS4xDQpIb3N0OiAxMDAuMTE3LjE5NC42NzozMDAwDQpYLVVzZXItRW1haWw6IGFzZGZnDQpBY2NlcHQ6IGFwcGxpY2F0aW9uL2pzb24sIHRleHQvcGxhaW4sICovKg0KVXNlci1BZ2VudDogTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEwOS4wLjU0MTQuNzUgU2FmYXJpLzUzNy4zNg0KUmVmZXJlcjogaHR0cDovLzEwMC4xMTcuMTk0LjY3OjMwMDAvDQpBY2NlcHQtRW5jb2Rpbmc6IGd6aXAsIGRlZmxhdGUNCkFjY2VwdC1MYW5ndWFnZTogZW4tVVMsZW47cT0wLjkNCkNvb2tpZTogbGFuZ3VhZ2U9ZW47IGNvbnRpbnVlQ29kZT1FM096UWVuZVBXb2o0emsyOTNhUlg4S2JCTllFQW85R0w1cU8xWkR3cDZKeVZ4Z1FNbXJsdjducEtMVnk7IHdlbGNvbWViYW5uZXJfc3RhdHVzPWRpc21pc3M7IGNvb2tpZWNvbnNlbnRfc3RhdHVzPWRpc21pc3MNCkNvbm5lY3Rpb246IGNsb3NlDQoNCg==]]></request>
+    <status>200</status>
+    <responselength>356</responselength>
+    <mimetype>JSON</mimetype>
+    <response base64="true"><![CDATA[SFRUUC8xLjEgMjAwIE9LDQpBY2Nlc3MtQ29udHJvbC1BbGxvdy1PcmlnaW46ICoNClgtQ29udGVudC1UeXBlLU9wdGlvbnM6IG5vc25pZmYNClgtRnJhbWUtT3B0aW9uczogU0FNRU9SSUdJTg0KRmVhdHVyZS1Qb2xpY3k6IHBheW1lbnQgJ3NlbGYnDQpYLVJlY3J1aXRpbmc6IC8jL2pvYnMNCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOA0KQ29udGVudC1MZW5ndGg6IDINCkVUYWc6IFcvIjItdnlHcDZQdkZvNFJ2c0Z0UG9JV2VDUmV5SUM4Ig0KVmFyeTogQWNjZXB0LUVuY29kaW5nDQpEYXRlOiBNb24sIDIzIEphbiAyMDIzIDA5OjI3OjAxIEdNVA0KQ29ubmVjdGlvbjogY2xvc2UNCg0Ke30=]]></response>
+    <comment></comment>
+  </item>
+  <item>
+    <time>Mon Jan 23 01:27:04 PST 2023</time>
+    <url><![CDATA[http://100.117.194.67:3000/rest/user/security-question?email=sad@gds]]></url>
+    <host ip="100.117.194.67">100.117.194.67</host>
+    <port>3000</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/rest/user/security-question?email=sad@gds]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[R0VUIC9yZXN0L3VzZXIvc2VjdXJpdHktcXVlc3Rpb24/ZW1haWw9c2FkQGdkcyBIVFRQLzEuMQ0KSG9zdDogMTAwLjExNy4xOTQuNjc6MzAwMA0KWC1Vc2VyLUVtYWlsOiBhc2RmZw0KQWNjZXB0OiBhcHBsaWNhdGlvbi9qc29uLCB0ZXh0L3BsYWluLCAqLyoNClVzZXItQWdlbnQ6IE1vemlsbGEvNS4wIChXaW5kb3dzIE5UIDEwLjA7IFdpbjY0OyB4NjQpIEFwcGxlV2ViS2l0LzUzNy4zNiAoS0hUTUwsIGxpa2UgR2Vja28pIENocm9tZS8xMDkuMC41NDE0Ljc1IFNhZmFyaS81MzcuMzYNClJlZmVyZXI6IGh0dHA6Ly8xMDAuMTE3LjE5NC42NzozMDAwLw0KQWNjZXB0LUVuY29kaW5nOiBnemlwLCBkZWZsYXRlDQpBY2NlcHQtTGFuZ3VhZ2U6IGVuLVVTLGVuO3E9MC45DQpDb29raWU6IGxhbmd1YWdlPWVuOyBjb250aW51ZUNvZGU9RTNPelFlbmVQV29qNHprMjkzYVJYOEtiQk5ZRUFvOUdMNXFPMVpEd3A2SnlWeGdRTW1ybHY3bnBLTFZ5OyB3ZWxjb21lYmFubmVyX3N0YXR1cz1kaXNtaXNzOyBjb29raWVjb25zZW50X3N0YXR1cz1kaXNtaXNzDQpDb25uZWN0aW9uOiBjbG9zZQ0KDQo=]]></request>
+    <status>200</status>
+    <responselength>356</responselength>
+    <mimetype>JSON</mimetype>
+    <response base64="true"><![CDATA[SFRUUC8xLjEgMjAwIE9LDQpBY2Nlc3MtQ29udHJvbC1BbGxvdy1PcmlnaW46ICoNClgtQ29udGVudC1UeXBlLU9wdGlvbnM6IG5vc25pZmYNClgtRnJhbWUtT3B0aW9uczogU0FNRU9SSUdJTg0KRmVhdHVyZS1Qb2xpY3k6IHBheW1lbnQgJ3NlbGYnDQpYLVJlY3J1aXRpbmc6IC8jL2pvYnMNCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOA0KQ29udGVudC1MZW5ndGg6IDINCkVUYWc6IFcvIjItdnlHcDZQdkZvNFJ2c0Z0UG9JV2VDUmV5SUM4Ig0KVmFyeTogQWNjZXB0LUVuY29kaW5nDQpEYXRlOiBNb24sIDIzIEphbiAyMDIzIDA5OjI3OjA0IEdNVA0KQ29ubmVjdGlvbjogY2xvc2UNCg0Ke30=]]></response>
+    <comment></comment>
+  </item>
+  <item>
+    <time>Mon Jan 23 01:27:05 PST 2023</time>
+    <url><![CDATA[http://100.117.194.67:3000/rest/user/security-question?email=sad@gds.com]]></url>
+    <host ip="100.117.194.67">100.117.194.67</host>
+    <port>3000</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/rest/user/security-question?email=sad@gds.com]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[R0VUIC9yZXN0L3VzZXIvc2VjdXJpdHktcXVlc3Rpb24/ZW1haWw9c2FkQGdkcy5jb20gSFRUUC8xLjENCkhvc3Q6IDEwMC4xMTcuMTk0LjY3OjMwMDANClgtVXNlci1FbWFpbDogYXNkZmcNCkFjY2VwdDogYXBwbGljYXRpb24vanNvbiwgdGV4dC9wbGFpbiwgKi8qDQpVc2VyLUFnZW50OiBNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTA5LjAuNTQxNC43NSBTYWZhcmkvNTM3LjM2DQpSZWZlcmVyOiBodHRwOi8vMTAwLjExNy4xOTQuNjc6MzAwMC8NCkFjY2VwdC1FbmNvZGluZzogZ3ppcCwgZGVmbGF0ZQ0KQWNjZXB0LUxhbmd1YWdlOiBlbi1VUyxlbjtxPTAuOQ0KQ29va2llOiBsYW5ndWFnZT1lbjsgY29udGludWVDb2RlPUUzT3pRZW5lUFdvajR6azI5M2FSWDhLYkJOWUVBbzlHTDVxTzFaRHdwNkp5VnhnUU1tcmx2N25wS0xWeTsgd2VsY29tZWJhbm5lcl9zdGF0dXM9ZGlzbWlzczsgY29va2llY29uc2VudF9zdGF0dXM9ZGlzbWlzcw0KQ29ubmVjdGlvbjogY2xvc2UNCg0K]]></request>
+    <status>200</status>
+    <responselength>356</responselength>
+    <mimetype>JSON</mimetype>
+    <response base64="true"><![CDATA[SFRUUC8xLjEgMjAwIE9LDQpBY2Nlc3MtQ29udHJvbC1BbGxvdy1PcmlnaW46ICoNClgtQ29udGVudC1UeXBlLU9wdGlvbnM6IG5vc25pZmYNClgtRnJhbWUtT3B0aW9uczogU0FNRU9SSUdJTg0KRmVhdHVyZS1Qb2xpY3k6IHBheW1lbnQgJ3NlbGYnDQpYLVJlY3J1aXRpbmc6IC8jL2pvYnMNCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOA0KQ29udGVudC1MZW5ndGg6IDINCkVUYWc6IFcvIjItdnlHcDZQdkZvNFJ2c0Z0UG9JV2VDUmV5SUM4Ig0KVmFyeTogQWNjZXB0LUVuY29kaW5nDQpEYXRlOiBNb24sIDIzIEphbiAyMDIzIDA5OjI3OjA2IEdNVA0KQ29ubmVjdGlvbjogY2xvc2UNCg0Ke30=]]></response>
+    <comment></comment>
+  </item>
+  <item>
+    <time>Mon Jan 23 01:27:22 PST 2023</time>
+    <url><![CDATA[http://100.117.194.67:3000/rest/user/security-question?email=salkjfksdd@gds.com]]></url>
+    <host ip="100.117.194.67">100.117.194.67</host>
+    <port>3000</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/rest/user/security-question?email=salkjfksdd@gds.com]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[R0VUIC9yZXN0L3VzZXIvc2VjdXJpdHktcXVlc3Rpb24/ZW1haWw9c2Fsa2pma3NkZEBnZHMuY29tIEhUVFAvMS4xDQpIb3N0OiAxMDAuMTE3LjE5NC42NzozMDAwDQpYLVVzZXItRW1haWw6IGFzZGZnDQpBY2NlcHQ6IGFwcGxpY2F0aW9uL2pzb24sIHRleHQvcGxhaW4sICovKg0KVXNlci1BZ2VudDogTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEwOS4wLjU0MTQuNzUgU2FmYXJpLzUzNy4zNg0KUmVmZXJlcjogaHR0cDovLzEwMC4xMTcuMTk0LjY3OjMwMDAvDQpBY2NlcHQtRW5jb2Rpbmc6IGd6aXAsIGRlZmxhdGUNCkFjY2VwdC1MYW5ndWFnZTogZW4tVVMsZW47cT0wLjkNCkNvb2tpZTogbGFuZ3VhZ2U9ZW47IGNvbnRpbnVlQ29kZT1FM096UWVuZVBXb2o0emsyOTNhUlg4S2JCTllFQW85R0w1cU8xWkR3cDZKeVZ4Z1FNbXJsdjducEtMVnk7IHdlbGNvbWViYW5uZXJfc3RhdHVzPWRpc21pc3M7IGNvb2tpZWNvbnNlbnRfc3RhdHVzPWRpc21pc3MNCklmLU5vbmUtTWF0Y2g6IFcvIjItdnlHcDZQdkZvNFJ2c0Z0UG9JV2VDUmV5SUM4Ig0KQ29ubmVjdGlvbjogY2xvc2UNCg0K]]></request>
+    <status>304</status>
+    <responselength>275</responselength>
+    <mimetype></mimetype>
+    <response base64="true"><![CDATA[SFRUUC8xLjEgMzA0IE5vdCBNb2RpZmllZA0KQWNjZXNzLUNvbnRyb2wtQWxsb3ctT3JpZ2luOiAqDQpYLUNvbnRlbnQtVHlwZS1PcHRpb25zOiBub3NuaWZmDQpYLUZyYW1lLU9wdGlvbnM6IFNBTUVPUklHSU4NCkZlYXR1cmUtUG9saWN5OiBwYXltZW50ICdzZWxmJw0KWC1SZWNydWl0aW5nOiAvIy9qb2JzDQpFVGFnOiBXLyIyLXZ5R3A2UHZGbzRSdnNGdFBvSVdlQ1JleUlDOCINCkRhdGU6IE1vbiwgMjMgSmFuIDIwMjMgMDk6Mjc6MjIgR01UDQpDb25uZWN0aW9uOiBjbG9zZQ0KDQo=]]></response>
+    <comment></comment>
+  </item>
+</items>

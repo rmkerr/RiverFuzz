@@ -13,6 +13,7 @@ using Database.Entities;
 using Newtonsoft.Json.Linq;
 using CaptureParse.Parsers;
 using Database.Repositories;
+using System.IO;
 
 namespace Fuzz 
 {
@@ -50,6 +51,7 @@ namespace Fuzz
             requestTokenizers.Add(new KnownUrlArgumentTokenizer());
             requestTokenizers.Add(new HtmlFormTokenizer());
             requestTokenizers.Add(new CookieTokenizer());
+            requestTokenizers.Add(new UrlPathIntegerTokenizer());
 
             TokenCollection startingData = new TokenCollection();
 
@@ -58,8 +60,9 @@ namespace Fuzz
             generators.Add(new BestKnownMatchGenerator());
             generators.Add(new RemoveTokenGenerator(5));
 
+            List<string> dictionary = new List<string>(File.ReadAllLines("/Users/mkerr/Projects/RiverFuzz/Resources/dictionaries/blns.txt"));
             //List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
-            //generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
+            generators.Add(new DictionarySubstitutionGenerator(dictionary, 100));
 
             // Parse the list of endpoints we should include in this run, then load them.
             // DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
@@ -67,7 +70,7 @@ namespace Fuzz
             //List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
             BurpCaptureParse captureParse = new BurpCaptureParse();
             List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
-                "/Users/mkerr/Projects/RiverFuzz/Resources", config.Value<string>("Target"));
+                "/Users/mkerr/Projects/RiverFuzz/Resources/requests", config.Value<string>("Target"));
 
             // Add the endpoints to the population and set up bucketers.
             PopulationManager population = new PopulationManager();
@@ -101,7 +104,7 @@ namespace Fuzz
             // 3: Bucket the results.
             // 4: Keep the shortest sequences from each bucket.
             // 5: Repeat with the new population.
-            for (int generation = 0; runTime.ElapsedMilliseconds < timeLimit.TotalMilliseconds; generation++)
+            for (int generation = 0; generation < config.Value<int>("Generations"); generation++)
             {
                 Console.WriteLine("\n\n----------------------------------------------------------------------------------");
                 Console.WriteLine($"Generation {generation}");
@@ -214,10 +217,12 @@ namespace Fuzz
             foreach (string endpoint in sequencesByEndpoint.Keys)
             {
                 Console.WriteLine($"\n\n----------------------------------------------------------------------------------");
-                Console.WriteLine(endpoint);
+                Console.WriteLine($"Results for endpoint {endpoint}");
                 Console.WriteLine($"----------------------------------------------------------------------------------");
+                int counter = 0;
                 foreach (RequestSequence sequence in sequencesByEndpoint[endpoint])
                 {
+                    Console.WriteLine($"Discovered Behavior {++counter}");
                     Console.WriteLine(sequence);
                     Console.WriteLine();
                 }
