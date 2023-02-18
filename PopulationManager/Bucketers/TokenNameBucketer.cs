@@ -12,6 +12,10 @@ namespace Population.Bucketers
         private Dictionary<string, List<RequestSequence>> Sorted = new Dictionary<string, List<RequestSequence>>();
         private List<string> UseValueOverrides;
 
+        // Used to determine what buckets are actually new, since we reset the "Sordered" dictionary every time we minimize.
+        // Only really used for debugging and printing output.
+        private HashSet<string> AllDistinctBuckets = new HashSet<string>();
+
         // Overrides allow us to 
         public TokenNameBucketer(string[] useValueOverrides = null)
         {
@@ -66,7 +70,11 @@ namespace Population.Bucketers
 
             if (!Sorted.ContainsKey(sb.ToString()))
             {
-                Console.WriteLine($"Added new bucket {sb.ToString()}");
+                if (!AllDistinctBuckets.Contains(sb.ToString()))
+                {
+                    Console.WriteLine($"Found new behavior on endpoint {sequence.GetLastRequest().OriginalEndpoint.Url.AbsolutePath}");
+                    AllDistinctBuckets.Add(sb.ToString());
+                }
                 Sorted.Add(sb.ToString(), new List<RequestSequence>());
                 Sorted[sb.ToString()].Add(sequence);
                 return true;
