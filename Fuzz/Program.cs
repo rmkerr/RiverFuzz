@@ -27,6 +27,7 @@ namespace Fuzz
         {
             Parser.Default.ParseArguments<FuzzOptions,ListOptions,AddOptions,ResetOptions>(args)
                 .MapResult(
+                    // Fuzz action, actually runs the fuzzer.
                     (FuzzOptions opts) => {
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
                         JObject config = JObject.Parse(fuzzerConfig);
@@ -34,6 +35,7 @@ namespace Fuzz
                         Fuzzer.Fuzz(config).Wait(); // sync over async blah blah blah
                         return 0;
                     },
+                    // List action, lists all known endpoints.
                     (ListOptions opts) => {
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
                         JObject config = JObject.Parse(fuzzerConfig);
@@ -41,10 +43,11 @@ namespace Fuzz
                         
                         databaseHelper.GetAllEndpoints().Result.ForEach(endpoint =>
                         {
-                            Console.WriteLine(endpoint);
+                            Console.WriteLine($"{endpoint.id}: {endpoint.method} {endpoint.url}");
                         });
                         return 0;
                     },
+                    // Add action, adds new endpoints to the database.
                     (AddOptions opts) => {
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
                         JObject config = JObject.Parse(fuzzerConfig);
@@ -63,6 +66,7 @@ namespace Fuzz
                         }
                         return 0;
                     },
+                    // Reset action, resets the database.
                     (ResetOptions opts) => {
 
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
