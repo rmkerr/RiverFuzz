@@ -12,6 +12,8 @@ namespace Fuzz
     [Verb("list", HelpText = "List known endpoints.")]
     public class ListOptions
     {
+        [Option('c', "config", Required = true, HelpText = "Path to the config file.")]
+        public string ConfigPath { get; set; }
     }
 
     [Verb("add", HelpText = "Add new endpoints from a directory or file.")]
@@ -33,5 +35,7 @@ namespace Fuzz
     [Verb("reset", HelpText = "Reset the database.")]
     public class ResetOptions
     {
+        [Option('c', "config", Required = true, HelpText = "Path to the config file.")]
+        public string ConfigPath { get; set; }
     }
 }

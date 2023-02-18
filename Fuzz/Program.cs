@@ -17,6 +17,7 @@ using CaptureParse.Parsers;
 using CaptureParse.Loaders;
 using Database.Repositories;
 using CommandLine;
+using System.IO;
 
 namespace Fuzz
 {
@@ -34,7 +35,9 @@ namespace Fuzz
                         return 0;
                     },
                     (ListOptions opts) => {
-                        FuzzerRepository databaseHelper = new FuzzerRepository("Data Source=fuzzer.sqlite3");
+                        string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
+                        JObject config = JObject.Parse(fuzzerConfig);
+                        FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
                         
                         databaseHelper.GetAllEndpoints().Result.ForEach(endpoint =>
                         {
@@ -43,17 +46,15 @@ namespace Fuzz
                         return 0;
                     },
                     (AddOptions opts) => {
-                        FuzzerRepository databaseHelper = new FuzzerRepository("Data Source=fuzzer.sqlite3");
-
-                        // Remove in the future. See definition of AddOptions for more info on the problem.
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
                         JObject config = JObject.Parse(fuzzerConfig);
+                        FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
 
                         if (opts.EndpointsFormat == "burp")
                         {
                             BurpCaptureParse captureParse = new BurpCaptureParse();
                             List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
-                                "/Users/mkerr/Projects/RiverFuzz/Resources/GitLab/requests/", config.Value<string>("Target"));
+                                opts.EndpointsPath, config.Value<string>("Target")); // TODO: Need to remove target here.
 
                             foreach (KnownEndpoint endpoint in endpoints)
                             {
@@ -63,7 +64,16 @@ namespace Fuzz
                         return 0;
                     },
                     (ResetOptions opts) => {
-                        FuzzerRepository databaseHelper = new FuzzerRepository("Data Source=fuzzer.sqlite3");
+
+                        string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
+                        JObject config = JObject.Parse(fuzzerConfig);
+
+                        if(File.Exists(config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"))
+                        {
+                            File.Delete(config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3");
+                        }
+
+                        FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
                         databaseHelper.InitializeDatabase();
                         return 0;
                     },
