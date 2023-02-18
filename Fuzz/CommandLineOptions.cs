@@ -2,26 +2,36 @@ using CommandLine;
 
 namespace Fuzz
 {
-    public class CommandLineOptions
+    [Verb("fuzz", HelpText = "Run the fuzzing process.")]
+    public class FuzzOptions
     {
-        // Argument to enable a mode where the fuzzer just lists the known endpoints.
-        [Option('l', "list", Required = false, HelpText = "List known endpoints.", Default = false)]
-        public bool ListEndpoints { get; set; }
+        [Option('c', "config", Required = true, HelpText = "Path to the config file.")]
+        public string ConfigPath { get; set; }
+    }
 
-        // Argument to run the fuzzing process.
-        [Option('f', "fuzz", Required = false, HelpText = "Run the fuzzing process.", Default = true)]
-        public bool RunFuzzing { get; set; }
+    [Verb("list", HelpText = "List known endpoints.")]
+    public class ListOptions
+    {
+    }
 
-        // Argument to determine the number of generations to run the fuzzer for.
-        [Option('g', "generations", Required = false, HelpText = "Number of generations to run.", Default = 10)]
-        public int Generations { get; set; }
-
-        // Argument to detemine the path to the folder containing the list of endpoints.
-        [Option('e', "endpoints", Required = false, HelpText = "Path to the endpoints files.", Default = "/Users/mkerr/Projects/RiverFuzz/Resources/requests")]
+    [Verb("add", HelpText = "Add new endpoints from a directory or file.")]
+    public class AddOptions
+    {
+        [Option('p', "path", Required = true, HelpText = "Path to the endpoints files.")]
         public string EndpointsPath { get; set; }
 
-        // Argument to determine the target URL to fuzz.
-        [Option('t', "target", Required = false, HelpText = "Target URL to fuzz.", Default = "http://localhost:3000")]
-        public string TargetUrl { get; set; }
+        [Option('f', "format", Required = true, HelpText = "Format of the endpoints files. [fiddler|burp|raw|postman|openapi]")]
+        public string EndpointsFormat { get; set; }
+
+        // Right now, this is just here because when I load an endpoint from a file, I need to know the target
+        // to properly parse the endpoint. This should be removed in the future, and endpoints should be loaded
+        // with a placeholder target that can be reconfigured without reloading the endpoints.
+        [Option('c', "config", Required = true, HelpText = "Path to the config file.")]
+        public string ConfigPath { get; set; }
+    }
+
+    [Verb("reset", HelpText = "Reset the database.")]
+    public class ResetOptions
+    {
     }
 }
