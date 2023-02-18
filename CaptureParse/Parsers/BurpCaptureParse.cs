@@ -30,7 +30,7 @@ namespace CaptureParse.Parsers
             string[] filePaths = Directory.GetFiles(directory, "*.txt", SearchOption.TopDirectoryOnly);
             foreach (string path in filePaths)
             {
-                requests.Add(LoadSingleRequestFromFile(path, host));
+                requests.AddRange(ParseMultiRequestFile(File.ReadAllText(path), host));
             }
             return requests;
         }
@@ -47,6 +47,25 @@ namespace CaptureParse.Parsers
             Request request = TextParseHelpers.ParseRequest(decodedString, host);
 
             return new KnownEndpoint(request, null);
+        }
+
+        public List<KnownEndpoint> ParseMultiRequestFile(string content, string host)
+        {
+            XElement parsed = XElement.Parse(content);
+
+            List<KnownEndpoint> requests = new List<KnownEndpoint>();
+
+            foreach (XElement request in parsed.Descendants("request"))
+            {
+                byte[] data = Convert.FromBase64String(request.Value);
+                string decodedString = Encoding.UTF8.GetString(data);
+
+                Request parsedRequest = TextParseHelpers.ParseRequest(decodedString, host);
+
+                requests.Add(new KnownEndpoint(parsedRequest, null));
+            }
+
+            return requests;
         }
     }
 }

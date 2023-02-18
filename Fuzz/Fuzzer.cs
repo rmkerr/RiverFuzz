@@ -60,9 +60,9 @@ namespace Fuzz
             generators.Add(new BestKnownMatchGenerator());
             generators.Add(new RemoveTokenGenerator(5));
 
-            List<string> dictionary = new List<string>(File.ReadAllLines("/Users/mkerr/Projects/RiverFuzz/Resources/dictionaries/blns.txt"));
+            List<string> dictionary = new List<string>(File.ReadAllLines("/Users/mkerr/Projects/RiverFuzz/Resources/General/dictionaries/blns.txt"));
             //List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
-            generators.Add(new DictionarySubstitutionGenerator(dictionary, 100));
+            generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
 
             // Parse the list of endpoints we should include in this run, then load them.
             // DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
@@ -70,7 +70,7 @@ namespace Fuzz
             //List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
             BurpCaptureParse captureParse = new BurpCaptureParse();
             List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
-                "/Users/mkerr/Projects/RiverFuzz/Resources/requests", config.Value<string>("Target"));
+                "/Users/mkerr/Projects/RiverFuzz/Resources/GitLab/requests/", config.Value<string>("Target"));
 
             // Add the endpoints to the population and set up bucketers.
             PopulationManager population = new PopulationManager();

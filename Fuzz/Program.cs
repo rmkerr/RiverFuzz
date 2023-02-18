@@ -22,7 +22,7 @@ namespace Fuzz
 {
     public class Program
     {
-        static async Task Main(string[] args)
+        static void Main(string[] args)
         {
             string fuzzerConfig = System.IO.File.ReadAllText(@"fuzz.json");
             JObject config = JObject.Parse(fuzzerConfig);
