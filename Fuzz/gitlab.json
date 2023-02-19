@@ -3,5 +3,5 @@
   "TargetEndpoints": [ 1, 2, 3 ],
   "Generations": 1,
   "RunName": "Simplification Test -- Full Endpoint Set",
-  "Database":"fuzzer.sqlite3"
+  "DatabasePath":"gitlab.sqlite3"
 }

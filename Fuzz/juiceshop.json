@@ -1,0 +1,7 @@
+{
+  "Target": "http://100.117.194.67:3000",
+  "TargetEndpoints": [ 1, 2, 3 ],
+  "Generations": 1,
+  "RunName": "Juice Shop",
+  "DatabasePath":"juiceshop.sqlite3"
+}
