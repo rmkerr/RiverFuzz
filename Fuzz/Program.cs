@@ -40,10 +40,15 @@ namespace Fuzz
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
                         JObject config = JObject.Parse(fuzzerConfig);
                         FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
+                        List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
+
+                        Console.WriteLine("In Scope | ID | Method | URL");
                         
                         databaseHelper.GetAllEndpoints().Result.ForEach(endpoint =>
                         {
-                            Console.WriteLine($"{endpoint.id}: {endpoint.method} {endpoint.url}");
+                            bool included = selectedEndpointIds.Contains(endpoint.id ?? -1);
+                            Console.WriteLine($"{(included ? "[*]" : "[ ]")} {endpoint.id}: {endpoint.method} {endpoint.url}");
+                            Console.ResetColor();
                         });
                         return 0;
                     },
