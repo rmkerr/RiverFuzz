@@ -17,7 +17,7 @@ using CaptureParse.Loaders;
 using System.IO;
 using System.Linq;
 
-namespace Fuzz 
+namespace Fuzz
 {
     class Fuzzer
     {
@@ -191,7 +191,7 @@ namespace Fuzz
                 // Population always has a single null request as a seed for totally new sequences.
                 if (lastRequest != null)
                 {
-                    string endpoint = lastRequest.OriginalEndpoint.Url.AbsoluteUri;
+                    string endpoint = lastRequest.OriginalEndpoint.Url.PathAndQuery;
                     if (!sequencesByEndpoint.ContainsKey(endpoint))
                     {
                         sequencesByEndpoint[endpoint] = new List<RequestSequence>();
