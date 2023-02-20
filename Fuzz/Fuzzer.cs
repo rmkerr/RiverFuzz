@@ -210,6 +210,19 @@ namespace Fuzz
                 {
                     Console.WriteLine($"Discovered Behavior {++counter}");
                     Console.WriteLine(sequence);
+                    Console.WriteLine("Sample content:");
+                    Console.BackgroundColor = ConsoleColor.DarkGray;
+                    Console.ForegroundColor = ConsoleColor.Black;
+
+                    // Print first 100 characters of the content of the last response.
+                    string content = sequence.GetLastResponse()?.Content ?? "";
+                    if (content.Length > 100)
+                    {
+                        content = content.Substring(0, 100) + "...";
+                    }
+                    Console.Write(content);
+                    Console.ResetColor();
+
                     Console.WriteLine();
                 }
             }

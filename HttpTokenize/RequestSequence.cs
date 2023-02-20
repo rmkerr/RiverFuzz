@@ -214,10 +214,6 @@ namespace HttpTokenize
             if (finalResponse != null)
             {
                 sb.Append("\tStatus code: " + finalResponse.Status + "\n");
-                sb.Append("\tSample Content: ");
-                sb.Append(finalResponse.Content.Take(150).ToArray());
-                if(finalResponse.Content.Length > 150)
-                    sb.Append("...");
             }
             return sb.ToString();
         }
