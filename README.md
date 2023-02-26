@@ -101,7 +101,7 @@ This gives you a list of the imported examples, and their IDs. Edit the `TargetE
 ## Run the fuzzer
 
 ```cmd
-dotnet run fuzz --config ./restfulbooker.json
+dotnet run fuzz --config ./juiceshop.json
 ```
 
 The fuzzer should run from here. It's pretty verbose, so don't worry if you see some warning messages. When the run completes it should print all the discovered behavior. If you don't get interesting results, try adding more endpoints. If you get ugly, long sequences that are unnecessarily complex, try running the fuzzer for longer.
