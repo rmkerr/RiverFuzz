@@ -47,7 +47,9 @@ namespace Fuzz
                         databaseHelper.GetAllEndpoints().Result.ForEach(endpoint =>
                         {
                             bool included = selectedEndpointIds.Contains(endpoint.id ?? -1);
-                            Console.WriteLine($"{(included ? "[*]" : "[ ]")} {endpoint.id}: {endpoint.method} {endpoint.url}");
+                            if (!included)
+                                Console.ForegroundColor = ConsoleColor.DarkGray;
+                            Console.WriteLine($"{(included ? "[*]" : "[ ]")} \t{endpoint.id}: \t{endpoint.method} \t{endpoint.url}");
                             Console.ResetColor();
                         });
                         return 0;
