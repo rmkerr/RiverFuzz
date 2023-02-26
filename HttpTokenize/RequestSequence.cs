@@ -213,7 +213,7 @@ namespace HttpTokenize
             Response? finalResponse = GetLastResponse();
             if (finalResponse != null)
             {
-                sb.Append("\tStatus code: " + finalResponse.Status + "\n");
+                sb.Append("\tStatus code: " + finalResponse.Status);
             }
             return sb.ToString();
         }

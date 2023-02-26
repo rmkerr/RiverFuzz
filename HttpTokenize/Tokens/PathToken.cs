@@ -66,7 +66,7 @@ namespace HttpTokenize.Tokens
                     }
                     else
                     {
-                        builder.Append(value);
+                        builder.Append(Uri.EscapeDataString(value));
                     }
                 }
                 else
