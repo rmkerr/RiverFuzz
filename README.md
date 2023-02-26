@@ -8,6 +8,8 @@ The [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download).
 
 (optional) If you want to capture example requests for testing new systems: [Burp Suite](https://portswigger.net/burp/communitydownload)
 
+(optional) For easy hosting of systems to test against: Docker
+
 
 ## Getting started
 
