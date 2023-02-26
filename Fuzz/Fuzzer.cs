@@ -183,7 +183,7 @@ namespace Fuzz
 
             // Take the final endpoint from each sequence, then group them by the original endpoint without using linq.
             // Pretty print the results.
-            Dictionary<string, List<RequestSequence>> sequencesByEndpoint = new Dictionary<string, List<RequestSequence>>();
+            Dictionary<Request, List<RequestSequence>> sequencesByEndpoint = new Dictionary<Request, List<RequestSequence>>();
             foreach (RequestSequence sequence in population.Population)
             {
                 Request? lastRequest = sequence.GetLastRequest();
@@ -191,7 +191,7 @@ namespace Fuzz
                 // Population always has a single null request as a seed for totally new sequences.
                 if (lastRequest != null)
                 {
-                    string endpoint = lastRequest.OriginalEndpoint.Url.PathAndQuery;
+                    var endpoint = lastRequest.OriginalEndpoint;
                     if (!sequencesByEndpoint.ContainsKey(endpoint))
                     {
                         sequencesByEndpoint[endpoint] = new List<RequestSequence>();
@@ -200,16 +200,20 @@ namespace Fuzz
                 }
             }
 
-            foreach (string endpoint in sequencesByEndpoint.Keys)
+            foreach (Request endpoint in sequencesByEndpoint.Keys)
             {
                 Console.WriteLine($"\n\n----------------------------------------------------------------------------------");
-                Console.WriteLine($"Results for endpoint {endpoint}");
+                Console.WriteLine($"Results for endpoint {endpoint.Method} {endpoint.Url.PathAndQuery}");
                 Console.WriteLine($"----------------------------------------------------------------------------------");
                 int counter = 0;
                 foreach (RequestSequence sequence in sequencesByEndpoint[endpoint])
                 {
                     Console.WriteLine($"Discovered Behavior {++counter}");
                     Console.WriteLine(sequence);
+
+                    foreach(var Debug in sequence.GetDebugMetadata()) {
+                        Console.WriteLine(Debug.Type + ": " + Debug.Content);
+                    }
                     Console.WriteLine("Sample content:");
                     Console.BackgroundColor = ConsoleColor.DarkGray;
                     Console.ForegroundColor = ConsoleColor.Black;
@@ -223,7 +227,7 @@ namespace Fuzz
                     Console.Write(content);
                     Console.ResetColor();
 
-                    Console.WriteLine();
+                    Console.WriteLine("\n");
                 }
             }
 
