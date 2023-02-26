@@ -10,6 +10,22 @@ The [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download).
 
 (optional) For easy hosting of systems to test against: Docker
 
+## Install dotnet on Mac
+
+### Homebrew 
+
+To install dotnet via homebrew
+
+```
+brew install --cask dotnet-sdk
+```
+
+## Build Fuzzer
+
+```
+cd Fuzz
+dotnet build
+```
 
 ## Getting started
 
