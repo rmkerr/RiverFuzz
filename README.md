@@ -2,6 +2,12 @@
 
 Core fuzzing code is located in `/Fuzz/Fuzzer.cs`.
 
+## Dependencies
+
+The [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download). 
+(optional) If you want to capture example requests for testing new systems: [Burp Suite](https://portswigger.net/burp/communitydownload)
+
+
 ## Getting started
 
 First, you need to have a self hosted copy of the target application. If you run the fuzzer on a live app it _will_ try to break it, and it usually succeeds.
