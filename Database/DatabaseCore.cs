@@ -92,6 +92,17 @@ namespace Database
             }
         }
 
+        public async Task<KnownEndpointEntity?> GetEndpointBySignature(string signature)
+        {
+            using (IDbConnection conn = GetConnection())
+            {
+                string sQuery = "SELECT * FROM endpoints WHERE signature = @signature";
+                conn.Open();
+                var result = await conn.QueryAsync<KnownEndpointEntity?>(sQuery, new { signature = signature });
+                return result.FirstOrDefault();
+            }
+        }
+
         public async Task<RequestEntity> GetExecutedRequestById(int id)
         {
             using (IDbConnection conn = GetConnection())
@@ -309,8 +320,8 @@ namespace Database
                 connection.Open();
                 endpoint.id = connection.Query<int>(
                     @"INSERT INTO endpoints 
-                    ( url, method, headers, content, friendly_name ) VALUES 
-                    ( @url, @method, @headers, @content, @friendly_name )
+                    ( url, method, headers, content, friendly_name, signature ) VALUES 
+                    ( @url, @method, @headers, @content, @friendly_name, @signature )
                     RETURNING id;", endpoint).First();
             }
         }
@@ -618,7 +629,8 @@ namespace Database
                         method  TEXT    NOT NULL,
                         headers TEXT,
                         content TEXT,
-                        friendly_name TEXT
+                        friendly_name TEXT,
+                        signature TEXT
                     );");
 
                 // Response test table.

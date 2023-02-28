@@ -60,6 +60,17 @@ namespace Fuzz
                         JObject config = JObject.Parse(fuzzerConfig);
                         FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
 
+                        // Load all request tokenizers. Have to tokenize requests when we add them, so that
+                        // we can generate the unique ID for each endpoint. This allows us to deduplicate.
+                        List<IRequestTokenizer> requestTokenizers = new List<IRequestTokenizer>();
+                        requestTokenizers.Add(new JsonTokenizer());
+                        requestTokenizers.Add(new QueryTokenizer());
+                        requestTokenizers.Add(new BearerTokenizer());
+                        requestTokenizers.Add(new KnownUrlArgumentTokenizer());
+                        requestTokenizers.Add(new HtmlFormTokenizer());
+                        requestTokenizers.Add(new CookieTokenizer());
+                        requestTokenizers.Add(new UrlPathIntegerTokenizer());
+
                         if (opts.EndpointsFormat == "burp")
                         {
                             BurpCaptureParse captureParse = new BurpCaptureParse();
@@ -68,7 +79,16 @@ namespace Fuzz
 
                             foreach (KnownEndpoint endpoint in endpoints)
                             {
-                                databaseHelper.AddEndpoint(KnownEndpointEntity.FromRequest(endpoint.Request));
+                                endpoint.Tokenize(requestTokenizers, new List<IResponseTokenizer>());
+                                string signature = endpoint.EndpointSignature();
+                                if (signature == null || databaseHelper.GetEndpointBySignature(signature).Result == null)
+                                {
+                                    Console.WriteLine($"Adding endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
+                                    databaseHelper.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint));
+                                }
+                                else {
+                                    Console.WriteLine($"Skipping known endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
+                                }
                             }
                         }
                         return 0;

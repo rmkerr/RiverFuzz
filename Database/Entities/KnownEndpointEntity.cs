@@ -13,17 +13,19 @@ namespace Database.Entities
         public string? headers { get; set; }
         public string? content { get; set; }
         public string? friendly_name { get; set; }
+        // This aims to be a unique identifier for the endpoint, so that we can deduplicate.
+        public string? signature { get; set; }
 
-        public static KnownEndpointEntity FromRequest(Request endpoint)
+        public static KnownEndpointEntity FromKnownEndpoint(KnownEndpoint endpoint)
         {
             KnownEndpointEntity model = new KnownEndpointEntity();
-            model.url = endpoint.Url.AbsoluteUri;
-            model.method = endpoint.Method.ToString();
+            model.url = endpoint.Request.Url.AbsoluteUri;
+            model.method = endpoint.Request.Method.ToString();
 
             StringBuilder sb = new StringBuilder();
-            foreach (string key in endpoint.Headers.Keys)
+            foreach (string key in endpoint.Request.Headers.Keys)
             {
-                foreach (string value in endpoint.Headers[key])
+                foreach (string value in endpoint.Request.Headers[key])
                 {
                     sb.Append(key);
                     sb.Append(": ");
@@ -33,7 +35,9 @@ namespace Database.Entities
             }
             model.headers = sb.ToString();
 
-            model.content = endpoint.Content;
+            model.content = endpoint.Request.Content;
+
+            model.signature = endpoint.EndpointSignature();
 
             return model;
         }
