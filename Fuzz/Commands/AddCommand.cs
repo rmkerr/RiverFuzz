@@ -1,0 +1,57 @@
+// Command to add endpoints to the database. Takes an instance of AddOptions.
+
+using System;
+using HttpTokenize;
+using HttpTokenize.Tokenizers;
+using System.Collections.Generic;
+using Database.Entities;
+using Newtonsoft.Json.Linq;
+using CaptureParse.Parsers;
+using Database.Repositories;
+
+namespace Fuzz
+{
+
+    class AddCommand
+    {
+        public static int Add(AddOptions opts)
+        {
+            string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
+            JObject config = JObject.Parse(fuzzerConfig);
+            FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
+
+            // Load all request tokenizers. Have to tokenize requests when we add them, so that
+            // we can generate the unique ID for each endpoint. This allows us to deduplicate.
+            List<IRequestTokenizer> requestTokenizers = new List<IRequestTokenizer>();
+            requestTokenizers.Add(new JsonTokenizer());
+            requestTokenizers.Add(new QueryTokenizer());
+            requestTokenizers.Add(new BearerTokenizer());
+            requestTokenizers.Add(new KnownUrlArgumentTokenizer());
+            requestTokenizers.Add(new HtmlFormTokenizer());
+            requestTokenizers.Add(new CookieTokenizer());
+            requestTokenizers.Add(new UrlPathIntegerTokenizer());
+
+            if (opts.EndpointsFormat == "burp")
+            {
+                BurpCaptureParse captureParse = new BurpCaptureParse();
+                List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
+                    opts.EndpointsPath, config.Value<string>("Target")); // TODO: Need to remove target here.
+
+                foreach (KnownEndpoint endpoint in endpoints)
+                {
+                    endpoint.Tokenize(requestTokenizers, new List<IResponseTokenizer>());
+                    string signature = endpoint.EndpointSignature();
+                    if (signature == null || databaseHelper.GetEndpointBySignature(signature).Result == null)
+                    {
+                        Console.WriteLine($"Adding endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
+                        databaseHelper.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint));
+                    }
+                    else {
+                        Console.WriteLine($"Skipping known endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
+                    }
+                }
+            }
+            return 0;
+        }
+    }
+}
