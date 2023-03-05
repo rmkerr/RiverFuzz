@@ -11,7 +11,7 @@
             "preLaunchTask": "build",
             // If you have changed target frameworks, make sure to update the program path.
             "program": "${workspaceFolder}/Fuzz/bin/Debug/net6.0/Fuzz.dll",
-            "args": ["fuzz", "--config", "juiceshop.json"],
+            "args": ["add", "--config", "juiceshop.json", "--format", "burp", "--path", "/Users/mkerr/Projects/RiverFuzz/Resources/JuiceShop/requests"],
             "cwd": "${workspaceFolder}/Fuzz",
             // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
             "console": "internalConsole",

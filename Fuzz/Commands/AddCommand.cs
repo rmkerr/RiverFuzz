@@ -31,26 +31,36 @@ namespace Fuzz
             requestTokenizers.Add(new CookieTokenizer());
             requestTokenizers.Add(new UrlPathIntegerTokenizer());
 
-            if (opts.EndpointsFormat == "burp")
-            {
-                BurpCaptureParse captureParse = new BurpCaptureParse();
-                List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
-                    opts.EndpointsPath, config.Value<string>("Target")); // TODO: Need to remove target here.
+            ParserFactory factory = new ParserFactory(new List<ICaptureParse> {
+                new BurpCaptureParse(),
+                new TextCaptureParse()
+            });
 
-                foreach (KnownEndpoint endpoint in endpoints)
+            ICaptureParse? captureParse = factory.GetParser(opts.EndpointsFormat);
+
+            if (captureParse == null)
+            {
+                Console.WriteLine($"Unknown endpoints format: {opts.EndpointsFormat}");
+                return 1;
+            }
+
+            List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
+                opts.EndpointsPath, config.Value<string>("Target")); // TODO: Need to remove target here.
+
+            foreach (KnownEndpoint endpoint in endpoints)
+            {
+                endpoint.Tokenize(requestTokenizers, new List<IResponseTokenizer>());
+                string? signature = endpoint.EndpointSignature();
+                if (signature == null || databaseHelper.GetEndpointBySignature(signature).Result == null)
                 {
-                    endpoint.Tokenize(requestTokenizers, new List<IResponseTokenizer>());
-                    string signature = endpoint.EndpointSignature();
-                    if (signature == null || databaseHelper.GetEndpointBySignature(signature).Result == null)
-                    {
-                        Console.WriteLine($"Adding endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
-                        databaseHelper.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint));
-                    }
-                    else {
-                        Console.WriteLine($"Skipping known endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
-                    }
+                    Console.WriteLine($"Adding endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
+                    databaseHelper.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint));
+                }
+                else {
+                    Console.WriteLine($"Skipping known endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
                 }
             }
+
             return 0;
         }
     }

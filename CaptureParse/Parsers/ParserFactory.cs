@@ -7,27 +7,23 @@ namespace CaptureParse.Parsers
     {
         public Dictionary<string, ICaptureParse> Parsers { get; } = new Dictionary<string, ICaptureParse>();
 
+        // In the future I should consider using reflection to find all the parsers.
         public ParserFactory(IEnumerable<ICaptureParse> parsers)
         {
             foreach(var parser in parsers)
             {
-                Parsers.Add(parser.Value, parser);
+                Parsers.Add(parser.Value.ToLower(), parser);
             }
         }
 
-        public ICaptureParse GetParser(string fileFormat)
+        public ICaptureParse? GetParser(string fileFormat)
         {
-            ICaptureParse parser;
-            if(Parsers.ContainsKey(fileFormat))
+            if(Parsers.ContainsKey(fileFormat.ToLower()))
             {
-                parser = Parsers[fileFormat];
-            }
-            else
-            {
-                throw new ApplicationException($"Unknown file format {fileFormat}");
+                return Parsers[fileFormat];
             }
 
-            return parser;
+            return null;
         }
     }
 }

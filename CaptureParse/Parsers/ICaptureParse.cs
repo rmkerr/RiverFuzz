@@ -8,6 +8,7 @@ namespace CaptureParse.Parsers
     public interface ICaptureParse
     {
         List<KnownEndpoint> ParseRequestFile(string content, string host);
+        List<KnownEndpoint> LoadRequestsFromDirectory(string directory, string host);
         string Value { get; }
         string DisplayName { get; }
     }

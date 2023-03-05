@@ -211,9 +211,10 @@ namespace Fuzz
                     Console.WriteLine($"Discovered Behavior {++counter}");
                     Console.WriteLine(sequence);
 
-                    foreach(var Debug in sequence.GetDebugMetadata()) {
-                        Console.WriteLine(Debug.Type + ": " + Debug.Content);
-                    }
+                    // TODO: add verbose logging mode
+                    // foreach(var Debug in sequence.GetDebugMetadata()) {
+                    //     Console.WriteLine(Debug.Type + ": " + Debug.Content);
+                    // }
                     Console.WriteLine("Sample content:");
                     Console.BackgroundColor = ConsoleColor.DarkGray;
                     Console.ForegroundColor = ConsoleColor.Black;
