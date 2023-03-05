@@ -8,11 +8,11 @@ namespace CaptureParse.Parsers
 {
     public class TextCaptureParse : ICaptureParse
     {
-        public string Value => ParserConstants.FiddlerValue;
+        public string Value => "Fiddler";
 
-        public string DisplayName => ParserConstants.FiddlerDiplayName;
+        public string DisplayName => "Fiddler Plain-Text";
 
-        public KnownEndpoint LoadSingleRequestFromFile(string path, string host)
+        public List<KnownEndpoint> ParseRequestFile(string path, string host)
         {
             Request request = null;
 
@@ -20,7 +20,9 @@ namespace CaptureParse.Parsers
             {
                 request = TextParseHelpers.ParseRequest(sr.ReadToEnd(), host);
             }
-            return new KnownEndpoint(request, null);
+            List<KnownEndpoint> endpoints = new List<KnownEndpoint>();
+            endpoints.Add(new KnownEndpoint(request, null));
+            return  endpoints;
         }
 
         public List<KnownEndpoint> LoadRequestsFromDirectory(string directory, string host)
@@ -30,15 +32,9 @@ namespace CaptureParse.Parsers
             string[] filePaths = Directory.GetFiles(directory, "*.txt", SearchOption.TopDirectoryOnly);
             foreach (string path in filePaths)
             {
-                requests.Add(LoadSingleRequestFromFile(path, host));
+                requests.AddRange(ParseRequestFile(path, host));
             }
             return requests;
-        }
-
-        public KnownEndpoint ParseSingleRequestFile(string content, string host)
-        {
-            Request request = TextParseHelpers.ParseRequest(content, host);
-            return new KnownEndpoint(request, null);
         }
     }
 }

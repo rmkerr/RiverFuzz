@@ -10,18 +10,9 @@ namespace CaptureParse.Parsers
 {
     public class BurpCaptureParse : ICaptureParse
     {
-        public string Value => ParserConstants.BurpValue;
+        public string Value => "Burp";
 
-        public string DisplayName => ParserConstants.BurpDisplayName;
-
-        public KnownEndpoint LoadSingleRequestFromFile(string path, string host)
-        {
-            using (StreamReader sr = new StreamReader(path))
-            {
-                string fileContent = sr.ReadToEnd();
-                return ParseSingleRequestFile(fileContent, host);
-            }
-        }
+        public string DisplayName => "Burp Intruder XML";
 
         public List<KnownEndpoint> LoadRequestsFromDirectory(string directory, string host)
         {
@@ -30,26 +21,12 @@ namespace CaptureParse.Parsers
             string[] filePaths = Directory.GetFiles(directory, "*.txt", SearchOption.TopDirectoryOnly);
             foreach (string path in filePaths)
             {
-                requests.AddRange(ParseMultiRequestFile(File.ReadAllText(path), host));
+                requests.AddRange(ParseRequestFile(File.ReadAllText(path), host));
             }
             return requests;
         }
 
-        public KnownEndpoint ParseSingleRequestFile(string content, string host)
-        {
-            XElement parsed = XElement.Parse(content);
-
-            XElement requestEncoded = parsed.Descendants("request").First();
-
-            byte[] data = Convert.FromBase64String(requestEncoded.Value);
-            string decodedString = Encoding.UTF8.GetString(data);
-
-            Request request = TextParseHelpers.ParseRequest(decodedString, host);
-
-            return new KnownEndpoint(request, null);
-        }
-
-        public List<KnownEndpoint> ParseMultiRequestFile(string content, string host)
+        public List<KnownEndpoint> ParseRequestFile(string content, string host)
         {
             XElement parsed = XElement.Parse(content);
 
