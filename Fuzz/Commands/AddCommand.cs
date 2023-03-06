@@ -33,7 +33,8 @@ namespace Fuzz
 
             ParserFactory factory = new ParserFactory(new List<ICaptureParse> {
                 new BurpCaptureParse(),
-                new TextCaptureParse()
+                new TextCaptureParse(),
+                new OpenAPIParse()
             });
 
             ICaptureParse? captureParse = factory.GetParser(opts.EndpointsFormat);
