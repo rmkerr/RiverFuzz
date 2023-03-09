@@ -35,19 +35,25 @@ namespace Generators
                 }
 
                 RequestSequence newSequence = sequence.Copy();
-                int selectedStage = rand.Next(0, newSequence.StageCount());
 
+                // Grab a random stage of the request sequence to work with.
+                int selectedStage = rand.Next(0, newSequence.StageCount());
                 Stage stage = newSequence.Get(selectedStage);
 
+                // If there is no data being copied into the next stage then we can't
+                // do anything with this stage, so just skip it.
                 if (stage.Substitutions.Count == 0)
                 {
                     continue;
                 }
 
+                // Grab a random substitution from the stage and remove it, so we can replace it.
                 int subIndex = rand.Next(0, newSequence.Get(selectedStage).Substitutions.Count);
                 ISubstitution sub = newSequence.Get(selectedStage).Substitutions[subIndex];
                 newSequence.Get(selectedStage).Substitutions.RemoveAt(subIndex);
 
+                // Pick a random string from the source dictionary and use it as a constant to
+                // replace the previously removed substitution.
                 string replacement = dictionary[rand.Next(0, dictionary.Count)];
                 SubstituteConstant substituteConstant = new SubstituteConstant(sub.GetTarget(), replacement);
                 newSequence.Get(selectedStage).Substitutions.Add(substituteConstant);
