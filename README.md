@@ -2,6 +2,12 @@
 
 Core fuzzing code is located in `/Fuzz/Fuzzer.cs`.
 
+## To Pull 
+
+```
+git clone --recurse-submodules <repo link>
+```
+
 ## Dependencies
 
 The [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download). 
