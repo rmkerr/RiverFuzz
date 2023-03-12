@@ -54,7 +54,7 @@ namespace Fuzz
             generators.Add(new BestKnownMatchGenerator());
             generators.Add(new RemoveTokenGenerator(5));
 
-            List<string> dictionary = new List<string>(File.ReadAllLines("/Users/mkerr/Projects/RiverFuzz/Resources/General/dictionaries/blns.txt"));
+            List<string> dictionary = new List<string>(File.ReadAllLines("Resources/blns.txt"));
             //List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
             generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
 

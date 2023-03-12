@@ -1,0 +1,3 @@
+[submodule "Fuzz/Resources"]
+	path = Fuzz/Resources
+	url = https://github.com/minimaxir/big-list-of-naughty-strings
