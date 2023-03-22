@@ -10,8 +10,8 @@ namespace UnitTests.CaptureParse
     public class ParserFactoryTests
     {
         [Theory]
-        [InlineData(ParserConstants.BurpValue)]
-        [InlineData(ParserConstants.FiddlerValue)]
+        [InlineData("Burp")]
+        [InlineData("Fiddler")]
         public void ParseFactory_GivenKnownFileType_ReturnsExpectedClass(string inputName)
         {
             var factory = new ParserFactory(this.GetMockParsers());
@@ -37,10 +37,10 @@ namespace UnitTests.CaptureParse
         {
             var list = new List<ICaptureParse>();
             var p1 = Substitute.For<ICaptureParse>();
-            p1.Value.Returns(ParserConstants.BurpValue);
+            p1.Value.Returns("Burp");
 
             var p2 = Substitute.For<ICaptureParse>();
-            p2.Value.Returns(ParserConstants.FiddlerValue);
+            p2.Value.Returns("Fiddler");
 
             list.Add(p1);
             list.Add(p2);
