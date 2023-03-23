@@ -13,7 +13,7 @@ namespace WebView.Models
         public EndpointFileViewModel()
         {
             Files = new List<IFormFile>();
-            FileFormat = ParserConstants.FiddlerValue;
+            FileFormat = "OpenAPI"; // TODO
         }
 
         public IEnumerable<IFormFile> Files { get; set; }

@@ -82,13 +82,16 @@ public class EndpointsController : ControllerBase
             string content = sr.ReadToEnd();
 
             // TODO: Replace the hardcoded URL here.
-            Request request = parser.ParseSingleRequestFile(content, "http://localhost").Request;
-            KnownEndpointEntity entity = KnownEndpointEntity.FromRequest(request);
+            List<KnownEndpoint> requests = parser.ParseRequestFile(content, "http://localhost");
+            foreach (KnownEndpoint endpoint in requests)
+            {
+                KnownEndpointEntity entity = KnownEndpointEntity.FromKnownEndpoint(endpoint);
 
-            // Default friendly name is filename without extension.
-            entity.friendly_name = file.FileName.Split(".")[0];
+                // Default friendly name is url.
+                entity.friendly_name = endpoint.Request.Url.PathAndQuery;
 
-            _endpointRepository.AddEndpoint(entity);
+                _endpointRepository.AddEndpoint(entity);
+            }
         }
         return Ok();
     }
