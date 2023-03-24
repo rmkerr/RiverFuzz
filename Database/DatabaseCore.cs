@@ -560,21 +560,6 @@ namespace Database
             }
         }
 
-        public bool DatabaseInitialized()
-        {
-            using (var connection = GetConnection())
-            {
-                connection.Open();
-                return connection.ExecuteScalar<bool>(@"SELECT EXISTS (
-                   SELECT name FROM sqlite_master
-                   WHERE type='table' AND name='db_version'
-                );
-                ");
-            }
-
-            return true;
-        }
-
         public void InitializeDatabase()
         {
             using (var connection = GetConnection())
@@ -584,7 +569,7 @@ namespace Database
                 // Executed sequences
                 connection.Execute(
                     @"CREATE TABLE sequences (
-                        id                  INTEGER      PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL      PRIMARY KEY,
                         request_count       INTEGER     NOT NULL,
                         substitution_count  INTEGER     NOT NULL,
                         run_id              INTEGER     NOT NULL
@@ -593,7 +578,7 @@ namespace Database
                 // Sequence metadata
                 connection.Execute(
                     @"CREATE TABLE sequence_metadata (
-                        id                  INTEGER      PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL      PRIMARY KEY,
                         sequence_id         INTEGER     NOT NULL,
                         type                TEXT        NOT NULL,
                         content             TEXT        NOT NULL
@@ -602,7 +587,7 @@ namespace Database
                 // All executed requests.
                 connection.Execute(
                     @"CREATE TABLE requests (
-                        id      INTEGER  PRIMARY KEY AUTOINCREMENT,
+                        id      SERIAL  PRIMARY KEY,
                         url     TEXT    NOT NULL,
                         method  TEXT    NOT NULL,
                         headers TEXT,
@@ -614,7 +599,7 @@ namespace Database
                 // Substitutions.
                 connection.Execute(
                     @"CREATE TABLE substitutions (
-                        id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL PRIMARY KEY,
                         type                TEXT    NOT NULL,
                         summary             TEXT    NOT NULL,
                         sequence_position   INTEGER,
@@ -624,7 +609,7 @@ namespace Database
                 // Known endpoints.
                 connection.Execute(
                     @"CREATE TABLE endpoints (
-                        id      INTEGER  PRIMARY KEY AUTOINCREMENT,
+                        id      SERIAL  PRIMARY KEY,
                         url     TEXT    NOT NULL,
                         method  TEXT    NOT NULL,
                         headers TEXT,
@@ -636,7 +621,7 @@ namespace Database
                 // Response test table.
                 connection.Execute(
                     @"CREATE TABLE responses (
-                        id      INTEGER  PRIMARY KEY AUTOINCREMENT,
+                        id      SERIAL  PRIMARY KEY,
                         status  TEXT    NOT NULL,
                         headers TEXT,
                         content TEXT,
@@ -647,7 +632,7 @@ namespace Database
                 // Sequence tag metadata
                 connection.Execute(
                     @"CREATE TABLE sequence_labels (
-                        id                  INTEGER     PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL     PRIMARY KEY,
                         sequence_id         INTEGER     NOT NULL,
                         name                TEXT        NOT NULL
                     );");
@@ -655,7 +640,7 @@ namespace Database
                 // Fuzzer run metadata.
                 connection.Execute(
                     @"CREATE TABLE fuzzer_run (
-                        id                  INTEGER      PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL      PRIMARY KEY,
                         name                TEXT        NOT NULL,
                         start_time          TIMESTAMP   NOT NULL,
                         end_time            TIMESTAMP   NOT NULL
@@ -664,7 +649,7 @@ namespace Database
                 // Fuzzer generation metadata.
                 connection.Execute(
                     @"CREATE TABLE fuzzer_generation (
-                        id                  INTEGER      PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL      PRIMARY KEY,
                         run_id              INTEGER     NOT NULL,
                         run_position        INTEGER     NOT NULL,
                         population_size     INTEGER     NOT NULL,
@@ -675,14 +660,14 @@ namespace Database
                 // Dictionary metadata.
                 connection.Execute(
                     @"CREATE TABLE dictionary_name (
-                        id                  INTEGER      PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL      PRIMARY KEY,
                         name                TEXT        NOT NULL
                     );");
 
                 // Dictionary entries.
                 connection.Execute(
                     @"CREATE TABLE dictionary_entry (
-                        id                  INTEGER      PRIMARY KEY AUTOINCREMENT,
+                        id                  SERIAL      PRIMARY KEY,
                         dictionary_id       INTEGER     NOT NULL,
                         content             TEXT        NOT NULL
                     );");

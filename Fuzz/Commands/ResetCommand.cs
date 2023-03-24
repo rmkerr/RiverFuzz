@@ -17,13 +17,8 @@ namespace Fuzz
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
 
-            if(File.Exists(config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"))
-            {
-                File.Delete(config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3");
-            }
-
-            FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
-            databaseHelper.InitializeDatabase();
+            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
+            //databaseHelper.InitializeDatabase();
             return 0;
         }
     }

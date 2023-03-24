@@ -59,7 +59,7 @@ namespace Fuzz
             generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
 
             // Parse the list of endpoints we should include in this run, then load them.
-            FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
+            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
             DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
             List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
             List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);

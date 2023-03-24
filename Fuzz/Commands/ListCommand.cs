@@ -15,7 +15,7 @@ namespace Fuzz
         {
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
-            FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
+            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
             List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
 
             Console.WriteLine("In Scope | ID | Method | URL");

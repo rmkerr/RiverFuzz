@@ -22,8 +22,7 @@ namespace Database.Repositories
 
         internal override IDbConnection GetConnection()
         {
-            //return new NpgsqlConnection(dbConnection);
-            return new SqliteConnection(dbConnection);
+            return new NpgsqlConnection(dbConnection);
         }
     }
 }

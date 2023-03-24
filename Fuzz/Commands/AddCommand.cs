@@ -18,7 +18,7 @@ namespace Fuzz
         {
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
-            FuzzerRepository databaseHelper = new FuzzerRepository($"Data Source={config.Value<string>("DatabasePath") ?? "fuzzer.sqlite3"}");
+            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
 
             // Load all request tokenizers. Have to tokenize requests when we add them, so that
             // we can generate the unique ID for each endpoint. This allows us to deduplicate.
