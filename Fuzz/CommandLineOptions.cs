@@ -31,11 +31,4 @@ namespace Fuzz
         [Option('c', "config", Required = true, HelpText = "Path to the config file.")]
         public string ConfigPath { get; set; }
     }
-
-    [Verb("reset", HelpText = "Reset the database.")]
-    public class ResetOptions
-    {
-        [Option('c', "config", Required = true, HelpText = "Path to the config file.")]
-        public string ConfigPath { get; set; }
-    }
 }

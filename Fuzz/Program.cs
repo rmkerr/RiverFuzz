@@ -25,7 +25,7 @@ namespace Fuzz
     {
         static void Main(string[] args)
         {
-            Parser.Default.ParseArguments<FuzzOptions,ListOptions,AddOptions,ResetOptions>(args)
+            Parser.Default.ParseArguments<FuzzOptions,ListOptions,AddOptions>(args)
                 .MapResult(
                     // Fuzz action, actually runs the fuzzer.
                     (FuzzOptions opts) => {
@@ -42,10 +42,6 @@ namespace Fuzz
                     // Add action, adds new endpoints to the database.
                     (AddOptions opts) => {
                         return AddCommand.Add(opts);
-                    },
-                    // Reset action, resets the database.
-                    (ResetOptions opts) => {
-                        return ResetCommand.Reset(opts);
                     },
                     errs => 1
                 );
