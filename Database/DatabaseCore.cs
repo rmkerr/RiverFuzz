@@ -30,57 +30,6 @@ namespace Database
             }
         }
 
-        public async Task<List<RequestEntity>> GetAllExecutedRequests()
-        {
-            using (IDbConnection connection = GetConnection())
-            {
-                connection.Open();
-                var result = await connection.QueryAsync<RequestEntity>(@"SELECT * FROM requests ORDER BY id ASC");
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<RequestSequenceEntity>> GetAllRequestSequences()
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM sequences ORDER BY id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestSequenceEntity>(sQuery);
-                return result.ToList();
-            }
-        }
-
-        public async Task<RequestSequenceEntity> GetRequestSequenceById(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = @"select  *,
-                                (SELECT MIN(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id > main.id) as next_id,
-                                (SELECT MAX(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id<main.id) as prev_id
-                                from sequences as main
-                                WHERE id = @ID";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestSequenceEntity>(sQuery, new { ID = id });
-                return result.FirstOrDefault();
-            }
-        }
-
-        public async Task<List<RequestSequenceEntity>> GetRequestSequencesByRunId(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = @"select  *,
-                                (SELECT MIN(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id > main.id) as next_id,
-                                (SELECT MAX(id) FROM sequences sub WHERE sub.run_id = main.run_id AND sub.id<main.id) as prev_id
-                                from sequences as main
-                                WHERE id = @ID";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestSequenceEntity>(sQuery, new { ID = id });
-                return result.ToList();
-            }
-        }
-
         public async Task<KnownEndpointEntity> GetEndpointById(int id)
         {
             using (IDbConnection conn = GetConnection())
@@ -103,174 +52,6 @@ namespace Database
             }
         }
 
-        public async Task<RequestEntity> GetExecutedRequestById(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM requests WHERE id = @ID";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestEntity>(sQuery, new { ID = id });
-                return result.FirstOrDefault();
-            }
-        }
-
-        public async Task<List<RequestEntity>> GetExecutedRequestsBySequence(int seqId)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM requests WHERE sequence_id = @seqId ORDER BY id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestEntity>(sQuery, new { seqId = seqId });
-                return result.ToList();
-            }
-        }
-
-        public async Task<SubstitutionEntity> GetSubstitutionById(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM substitutions WHERE id = @ID";
-                conn.Open();
-                var result = await conn.QueryAsync<SubstitutionEntity>(sQuery, new { ID = id });
-                return result.FirstOrDefault();
-            }
-        }
-
-        public async Task<List<SubstitutionEntity>> GetAllSubstitutions()
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM substitutions ORDER BY id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<SubstitutionEntity>(sQuery);
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<SubstitutionEntity>> GetSubstitutionsBySequence(int seqId)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM substitutions WHERE sequence_id = @seqId ORDER BY id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<SubstitutionEntity>(sQuery, new { seqId = seqId });
-                return result.ToList();
-            }
-        }
-
-        public async Task<ResponseEntity> GetResponseById(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM responses WHERE id = @id";
-                conn.Open();
-                var result = await conn.QueryAsync<ResponseEntity>(sQuery, new { id = id });
-                return result.FirstOrDefault();
-            }
-        }
-
-        public async Task<List<ResponseEntity>> GetResponsesBySequence(int seqId)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM responses WHERE sequence_id = @seqId ORDER BY id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<ResponseEntity>(sQuery, new { seqId = seqId });
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<ResponseEntity>> GetAllResponses()
-        {
-            using (IDbConnection connection = GetConnection())
-            {
-                connection.Open();
-                var result = await connection.QueryAsync<ResponseEntity>(@"SELECT * FROM responses ORDER BY id ASC");
-                return result.ToList();
-            }
-        }
-
-        public async Task<RequestSequenceLabelEntity> GetRequestSequenceLabelById(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM sequence_labels WHERE id = @id";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestSequenceLabelEntity>(sQuery, new { id = id });
-                return result.FirstOrDefault();
-            }
-        }
-
-        public async Task<List<RequestSequenceLabelEntity>> GetAllRequestSequenceLabels()
-        {
-            using (IDbConnection connection = GetConnection())
-            {
-                connection.Open();
-                var result = await connection.QueryAsync<RequestSequenceLabelEntity>(@"SELECT * FROM sequence_labels ORDER BY id ASC");
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<RequestSequenceLabelEntity>> GetRequestSequenceLabelsBySequence(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM sequence_labels WHERE sequence_id = @seqId ORDER BY id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<RequestSequenceLabelEntity>(sQuery, new { seqId = id });
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<SequenceSummaryEntity>> GetAllSequenceSummaries()
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = @"SELECT last_req.sequence_id as sequence_id,
-                                        last_req.url as url,
-                                        last_req.method as method,
-                                        responses.status as status
-                                FROM
-                                    (select a.*
-                                        FROM requests a
-                                        LEFT OUTER JOIN requests b ON 
-                                        a.sequence_id = b.sequence_id
-                                        AND a.sequence_position < b.sequence_position
-                                        where b.id IS NULL) last_req
-                                JOIN responses ON (responses.sequence_id = last_req.sequence_id
-                                                    and responses.sequence_position = last_req.sequence_position)
-                                ORDER BY sequence_id ASC;";
-                conn.Open();
-                var result = await conn.QueryAsync<SequenceSummaryEntity>(sQuery);
-                return result.ToList();
-            }
-        }
-        public async Task<List<SequenceSummaryEntity>> GetSequenceSummariesByRunId(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = @"SELECT last_req.sequence_id as sequence_id,
-                                       last_req.url as url,
-                                       last_req.method as method,
-                                       responses.status as status
-                                FROM
-                                    (select a.*
-                                     FROM requests a
-                                     LEFT OUTER JOIN requests b ON 
-                                     a.sequence_id = b.sequence_id
-                                     AND a.sequence_position < b.sequence_position
-                                     where b.id IS NULL) last_req
-                                JOIN responses ON (responses.sequence_id = last_req.sequence_id
-                                                   and responses.sequence_position = last_req.sequence_position)
-                                JOIN sequences ON sequences.id = responses.sequence_id
-                                WHERE sequences.run_id = @id
-                                ORDER BY sequence_id ASC";
-                conn.Open();
-                var result = await conn.QueryAsync<SequenceSummaryEntity>(sQuery, new { id = id });
-                return result.ToList();
-            }
-        }
-
         public async Task AddRequestSequenceLabel(RequestSequenceLabelEntity label)
         {
             using (IDbConnection conn = GetConnection())
@@ -284,35 +65,6 @@ namespace Database
             }
         }
 
-        public async Task DeleteRequestSequenceLabel(int id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                conn.Open();
-                await conn.ExecuteAsync(@"DELETE FROM sequence_labels WHERE id = @labelId", new { labelId = id });
-            }
-        }
-
-        public async Task<List<FuzzerRunEntity>> GetAllFuzzerRuns()
-        {
-            using (IDbConnection connection = GetConnection())
-            {
-                connection.Open();
-                var result = await connection.QueryAsync<FuzzerRunEntity>(@"SELECT * FROM fuzzer_run ORDER BY id ASC");
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<FuzzerGenerationEntity>> GetFuzzerGenerationByRun(int id)
-        {
-            using (IDbConnection connection = GetConnection())
-            {
-                connection.Open();
-                var result = await connection.QueryAsync<FuzzerGenerationEntity>(@"SELECT * FROM fuzzer_generation WHERE run_id = @runId ORDER BY id ASC", new { runId = id });
-                return result.ToList();
-            }
-        }
-
         public void AddEndpoint(KnownEndpointEntity endpoint)
         {
             using (var connection = GetConnection())
@@ -323,18 +75,6 @@ namespace Database
                     ( url, method, headers, content, friendly_name, signature ) VALUES 
                     ( @url, @method, @headers, @content, @friendly_name, @signature )
                     RETURNING id;", endpoint).First();
-            }
-        }
-
-        public async Task<List<KnownEndpointEntity>> AllEndpoints()
-        {
-            //
-
-            using (var connection = GetConnection())
-            {
-                connection.Open();
-                var result = await connection.QueryAsync<KnownEndpointEntity>(@"SELECT * FROM endpoints ORDER BY id ASC");
-                return result.ToList();
             }
         }
 
@@ -412,55 +152,6 @@ namespace Database
                     ( run_id, run_position, population_size, execution_time, executed_requests ) VALUES 
                     ( @run_id, @run_position, @population_size, @execution_time, @executed_requests )
                     RETURNING id;", model).First();
-            }
-        }
-
-        public void AddDictionary(string name, List<string> contents)
-        {
-            using (var connection = GetConnection())
-            {
-                DictionaryNameEntity nameEntity = new DictionaryNameEntity();
-                nameEntity.name = name;
-
-                connection.Open();
-                nameEntity.id = connection.Query<int>(
-                    @"INSERT INTO dictionary_name
-                    ( name ) VALUES 
-                    ( @name )
-                    RETURNING id;", nameEntity).First();
-
-                foreach(string value in contents)
-                {
-                    DictionaryEntryEntity entry = new DictionaryEntryEntity();
-                    entry.dictionary_id = nameEntity.id.Value;
-                    entry.content = value;
-
-                    connection.Execute(@"INSERT INTO dictionary_entry
-                    ( content, dictionary_id ) VALUES
-                    ( @content, @dictionary_id );", entry);
-                }
-            }
-        }
-
-        public async Task<List<string>> GetAllDictionaryEntries()
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT content FROM dictionary_entry";
-                conn.Open();
-                var result = await conn.QueryAsync<string>(sQuery);
-                return result.ToList();
-            }
-        }
-
-        public async Task<List<SequenceMetadataEntity>> GetSequenceMetadata(int sequence_id)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                string sQuery = "SELECT * FROM sequence_metadata WHERE sequence_id = @ID";
-                conn.Open();
-                var result = await conn.QueryAsync<SequenceMetadataEntity>(sQuery, new { ID = sequence_id });
-                return result.ToList();
             }
         }
 
