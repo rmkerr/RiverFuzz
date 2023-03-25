@@ -2,10 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Postgrest.Attributes;
+using Postgrest.Models;
+using Supabase;
 
 namespace Database.Entities
 {
-    public class KnownEndpointEntity
+    [Table("endpoints")]
+    public class KnownEndpointEntity : BaseModel
     {
         public int? id { get; set; }
         public string url { get; set; }

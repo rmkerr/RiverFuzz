@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 using Database.Repositories;
 using System.Linq;
+using SupabaseConnector;
 
 namespace Fuzz
 {
@@ -15,12 +16,15 @@ namespace Fuzz
         {
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
-            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
+
+            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"));
+            client.Connect("test@example.com", "password").Wait();
+            
             List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
 
             Console.WriteLine("In Scope | ID | Method | URL");
-            
-            databaseHelper.GetAllEndpoints().Result.ForEach(endpoint =>
+
+            client.GetAllEndpoints().Result.ForEach(endpoint =>
             {
                 bool included = selectedEndpointIds.Contains(endpoint.id ?? -1);
                 if (!included)
