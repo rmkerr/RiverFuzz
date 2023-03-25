@@ -11,6 +11,7 @@ namespace Database.Entities
     [Table("endpoints")]
     public class KnownEndpointEntity : BaseModel
     {
+        [PrimaryKey("id")]
         public int? id { get; set; }
         public string url { get; set; }
         public string method { get; set; }

@@ -29,4 +29,15 @@ public class SupabaseClient
         return result.Models;
     }
 
+    public async Task<List<KnownEndpointEntity>> GetEndpointBySignature(string signature)
+    {
+        var result = await _supabaseClient.From<KnownEndpointEntity>().Select("*").Where(x => x.signature == signature).Get();
+        return result.Models;
+    }
+
+    public async Task AddEndpoint(KnownEndpointEntity endpoint)
+    {
+        await _supabaseClient.From<KnownEndpointEntity>().Insert(endpoint);
+    }
+
 }

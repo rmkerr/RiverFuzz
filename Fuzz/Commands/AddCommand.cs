@@ -8,6 +8,7 @@ using Database.Entities;
 using Newtonsoft.Json.Linq;
 using CaptureParse.Parsers;
 using Database.Repositories;
+using SupabaseConnector;
 
 namespace Fuzz
 {
@@ -18,7 +19,9 @@ namespace Fuzz
         {
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
-            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
+            
+            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"));
+            client.Connect("test@example.com", "password").Wait();
 
             // Load all request tokenizers. Have to tokenize requests when we add them, so that
             // we can generate the unique ID for each endpoint. This allows us to deduplicate.
@@ -52,10 +55,10 @@ namespace Fuzz
             {
                 endpoint.Tokenize(requestTokenizers, new List<IResponseTokenizer>());
                 string? signature = endpoint.EndpointSignature();
-                if (signature == null || databaseHelper.GetEndpointBySignature(signature).Result == null)
+                if (signature == null || client.GetEndpointBySignature(signature).Result.Count == 0)
                 {
                     Console.WriteLine($"Adding endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
-                    databaseHelper.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint));
+                    client.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint)).Wait();
                 }
                 else {
                     Console.WriteLine($"Skipping known endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
