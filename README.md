@@ -10,21 +10,25 @@ git clone --recurse-submodules <repo link>
 
 ## Dependencies
 
-The [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download). 
+The [.NET 6.0 SDK](https://dotnet.microsoft.com/en-us/download).
+> note: if this has issues, you may need to install an older version from the MS site.
+```bash
+brew install --cask dotnet-sdk
+```
+
+[Docker](https://www.docker.com/products/docker-desktop/)
+> note: I didn't use brew to install this on my machine so YMMV.
+```bash
+brew install docker
+```
+
+The [Supabase CLI](https://supabase.com/docs/guides/cli)
+```bash
+brew install supabase/tap/supabase
+```
 
 (optional) If you want to capture example requests for testing new systems: [Burp Suite](https://portswigger.net/burp/communitydownload)
 
-(optional) For easy hosting of systems to test against: Docker
-
-## Install dotnet on Mac
-
-### Homebrew 
-
-To install dotnet via homebrew
-
-```
-brew install --cask dotnet-sdk
-```
 
 ## Build Fuzzer
 
@@ -32,6 +36,22 @@ brew install --cask dotnet-sdk
 cd Fuzz
 dotnet build
 ```
+
+## Initialize Supabase
+
+See the [supabase local development docs](https://supabase.com/docs/guides/cli/local-development) if you run into issues.
+
+Start supabase (this uses docker and pulls the containers the first time)
+```bash
+supabase start
+```
+
+Navigate to the project root `/RiverFuzz` in your terminal, and initialize the database:
+```bash
+supabase db reset
+```
+
+You should be all set from here. When you restart your computer you will need to re-run supabasen start.
 
 ## Getting started
 
@@ -72,7 +92,6 @@ If testing on the juice shop, just update `Target` to point to the URL of the ap
 The fuzzer currently stores the results and example requests in a database. This is kind of pointless right now, but is important for some future features. To initialize the data run:
 _Update the paths here as necessary to match where you added examples._
 ```cmd
-dotnet run reset --config juiceshop.json
 dotnet run add --config juiceshop.json --format burp --path /Users/mkerr/Projects/RiverFuzz/Resources/JuiceShop/requests
 ```
 
