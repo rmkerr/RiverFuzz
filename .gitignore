@@ -6,6 +6,9 @@
 # Fuzzer result databases
 *.sqlite3
 
+# Local testing config file
+testconfig.json
+
 # User-specific files
 *.rsuser
 *.suo
