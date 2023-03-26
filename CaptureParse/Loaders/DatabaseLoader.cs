@@ -1,12 +1,9 @@
-﻿using Database;
-using Database.Entities;
-using Database.Repositories;
+﻿using Database.Entities;
 using HttpTokenize;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
-using System.Text;
 using System.Threading.Tasks;
 using SupabaseConnector;
 

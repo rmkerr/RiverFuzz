@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using Database.Entities;
 using Newtonsoft.Json.Linq;
 using CaptureParse.Parsers;
-using Database.Repositories;
 using SupabaseConnector;
 
 namespace Fuzz

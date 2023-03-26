@@ -1,23 +1,5 @@
-﻿using System;
-using HttpTokenize;
-using HttpTokenize.Tokens;
-using HttpTokenize.Tokenizers;
-using System.Net.Http;
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using Generators;
-using Population.Bucketers;
-using Population;
-using Database;
-using System.Diagnostics;
-using Database.Entities;
-using Newtonsoft.Json.Linq;
-using System.Linq;
-using CaptureParse.Parsers;
-using CaptureParse.Loaders;
-using Database.Repositories;
+﻿using Newtonsoft.Json.Linq;
 using CommandLine;
-using System.IO;
 
 namespace Fuzz
 {
