@@ -29,7 +29,7 @@ public class SupabaseClient
         }
         catch (Exception e)
         {
-            // Retry. This is allowed in C#.
+            // Retry. This can throw in C# and it will work as expected.
             await _supabaseClient.Auth.SignIn(_username, _password);
         }
     }

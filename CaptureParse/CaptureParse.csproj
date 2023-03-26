@@ -7,6 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Database\Database.csproj" />
     <ProjectReference Include="..\HttpTokenize\HttpTokenize.csproj" />
+    <ProjectReference Include="..\SupabaseConnector\SupabaseConnector.csproj" />
   </ItemGroup>
 
   <ItemGroup>

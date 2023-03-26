@@ -8,14 +8,15 @@ using System.IO;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using SupabaseConnector;
 
 namespace CaptureParse.Loaders
 {
     public class DatabaseLoader
     {
-        IFuzzerRepository DbHelper;
+        SupabaseClient DbHelper;
         Uri Host;
-        public DatabaseLoader(IFuzzerRepository dbHelper, string host)
+        public DatabaseLoader(SupabaseClient dbHelper, string host)
         {
             DbHelper = dbHelper;
             Host = new Uri(host);

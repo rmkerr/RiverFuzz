@@ -16,6 +16,7 @@ using Database.Repositories;
 using CaptureParse.Loaders;
 using System.IO;
 using System.Linq;
+using SupabaseConnector;
 
 namespace Fuzz
 {
@@ -58,9 +59,17 @@ namespace Fuzz
             //List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
             generators.Add(new DictionarySubstitutionGenerator(dictionary, 10));
 
+
+            SupabaseClient supabase = new SupabaseClient(
+                config.Value<string>("SupabaseUrl") ?? throw new Exception("Supabase URL not set"),
+                config.Value<string>("SupabaseKey") ?? throw new Exception("Supabase key not set"),
+                "test@example.com",
+                "password");
+
+            await supabase.Connect();
+
             // Parse the list of endpoints we should include in this run, then load them.
-            FuzzerRepository databaseHelper = new FuzzerRepository(config.Value<string>("DatabasePath"));
-            DatabaseLoader databaseParse = new DatabaseLoader(databaseHelper, config.Value<string>("Target"));
+            DatabaseLoader databaseParse = new DatabaseLoader(supabase, config.Value<string>("Target"));
             List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
             List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
 
