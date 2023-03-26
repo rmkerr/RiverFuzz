@@ -20,7 +20,7 @@ namespace CaptureParse.Parsers
         {
             if(Parsers.ContainsKey(fileFormat.ToLower()))
             {
-                return Parsers[fileFormat];
+                return Parsers[fileFormat.ToLower()];
             }
 
             return null;

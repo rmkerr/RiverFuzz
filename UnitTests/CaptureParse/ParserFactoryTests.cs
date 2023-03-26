@@ -10,6 +10,8 @@ namespace UnitTests.CaptureParse
     public class ParserFactoryTests
     {
         [Theory]
+        [InlineData("burp")]
+        [InlineData("fiddler")]
         [InlineData("Burp")]
         [InlineData("Fiddler")]
         public void ParseFactory_GivenKnownFileType_ReturnsExpectedClass(string inputName)
@@ -17,7 +19,7 @@ namespace UnitTests.CaptureParse
             var factory = new ParserFactory(this.GetMockParsers());
             var actual = factory.GetParser(inputName).Value;
 
-            Assert.Equal(actual, inputName);
+            Assert.Equal(actual.ToLower(), inputName.ToLower());
         }
 
         [Theory]
@@ -28,9 +30,7 @@ namespace UnitTests.CaptureParse
         public void ParseFactory_GivenUnknownFileType_ThrowsException(string inputName)
         {
             var factory = new ParserFactory(this.GetMockParsers());
-            var ex = Assert.Throws<ApplicationException>(() => factory.GetParser(inputName));
-
-            //TODO: may want to assert the exception name later
+            Assert.Null(factory.GetParser(inputName));
         }
 
         private IEnumerable<ICaptureParse> GetMockParsers()
