@@ -52,19 +52,6 @@ namespace Database
             }
         }
 
-        public async Task AddRequestSequenceLabel(RequestSequenceLabelEntity label)
-        {
-            using (IDbConnection conn = GetConnection())
-            {
-                conn.Open();
-                label.id = (await conn.QueryAsync<int>(
-                    @"INSERT INTO sequence_labels
-                    ( sequence_id, name ) VALUES 
-                    ( @sequence_id, @name )
-                    RETURNING id;", label)).First();
-            }
-        }
-
         public void AddEndpoint(KnownEndpointEntity endpoint)
         {
             using (var connection = GetConnection())
@@ -78,7 +65,7 @@ namespace Database
             }
         }
 
-        public void AddExecutedRequest(RequestEntity request)
+        private void AddExecutedRequest(RequestEntity request)
         {
             using (var connection = GetConnection())
             {
@@ -91,7 +78,7 @@ namespace Database
             }
         }
 
-        public void AddResponse(ResponseEntity response)
+        private void AddResponse(ResponseEntity response)
         {
             using (var connection = GetConnection())
             {
@@ -104,7 +91,7 @@ namespace Database
             }
         }
 
-        public void AddSubstitution(SubstitutionEntity model)
+        private void AddSubstitution(SubstitutionEntity model)
         {
             using (var connection = GetConnection())
             {
@@ -117,50 +104,12 @@ namespace Database
             }
         }
 
-        public void AddFuzzerRun(FuzzerRunEntity model)
-        {
-            using (var connection = GetConnection())
-            {
-                connection.Open();
-                model.id = connection.Query<int>(
-                    @"INSERT INTO fuzzer_run
-                    ( start_time, end_time, name ) VALUES 
-                    ( @start_time, @end_time, @name )
-                    RETURNING id;", model).First();
-            }
-        }
-
-        public void UpdateFuzzerRunEndTime(FuzzerRunEntity model)
-        {
-            using (var connection = GetConnection())
-            {
-                connection.Open();
-                connection.Execute(
-                    @"UPDATE fuzzer_run
-                      SET end_time = @end_time 
-                      WHERE id = @id;", model);
-            }
-        }
-
-        public void AddFuzzerGeneration(FuzzerGenerationEntity model)
-        {
-            using (var connection = GetConnection())
-            {
-                connection.Open();
-                model.id = connection.Query<int>(
-                    @"INSERT INTO fuzzer_generation
-                    ( run_id, run_position, population_size, execution_time, executed_requests ) VALUES 
-                    ( @run_id, @run_position, @population_size, @execution_time, @executed_requests )
-                    RETURNING id;", model).First();
-            }
-        }
-
-        public async Task AddRequestSequence(RequestSequence sequence, FuzzerRunEntity run)
+        public async Task AddRequestSequence(RequestSequence sequence/*, FuzzerRunEntity run*/)
         {
             RequestSequenceEntity model = new RequestSequenceEntity();
             model.request_count = sequence.StageCount();
             model.substitution_count = sequence.SubstitutionCount();
-            model.run_id = run.id.GetValueOrDefault(0);
+            model.run_id = 0;//run.id.GetValueOrDefault(0);
 
             using (var connection = GetConnection())
             {
@@ -211,38 +160,6 @@ namespace Database
                         subModel.sequence_position = i;
                         AddSubstitution(subModel);
                     }
-                }
-
-                if (sequence.GetLastResponse() != null)
-                {
-                    int statusCode = (int)sequence.GetLastResponse().Status;
-                    RequestSequenceLabelEntity labelEntity = new RequestSequenceLabelEntity();
-                    labelEntity.sequence_id = model.id.Value;
-                    if (statusCode >= 100 && statusCode < 200)
-                    {
-                        labelEntity.name = "Informational";
-                    }
-                    else if (statusCode >= 200 && statusCode < 300)
-                    {
-                        labelEntity.name = "Success";
-                    }
-                    else if (statusCode >= 300 && statusCode < 400)
-                    {
-                        labelEntity.name = "Redirection";
-                    }
-                    else if (statusCode >= 400 && statusCode < 500)
-                    {
-                        labelEntity.name = "Client Error";
-                    }
-                    else if (statusCode >= 500 && statusCode < 600)
-                    {
-                        labelEntity.name = "Server Error";
-                    }
-                    else
-                    {
-                        labelEntity.name = "Unknown Status";
-                    }
-                    await AddRequestSequenceLabel(labelEntity);
                 }
             }
             else

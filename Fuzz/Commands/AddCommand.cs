@@ -20,8 +20,9 @@ namespace Fuzz
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
             
-            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"));
-            client.Connect("test@example.com", "password").Wait();
+            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"),
+                "test@example.com", "password");
+            client.Connect().Wait();
 
             // Load all request tokenizers. Have to tokenize requests when we add them, so that
             // we can generate the unique ID for each endpoint. This allows us to deduplicate.

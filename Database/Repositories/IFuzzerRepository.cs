@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
+using HttpTokenize;
 
 namespace Database.Repositories
 {
@@ -12,8 +13,7 @@ namespace Database.Repositories
         // Endpoints
         Task<KnownEndpointEntity> GetEndpointById(int id);
         Task<List<KnownEndpointEntity>> GetAllEndpoints();
+        Task<KnownEndpointEntity?> GetEndpointBySignature(string signature);
         void AddEndpoint(KnownEndpointEntity endpoint);
-
-        Task AddRequestSequenceLabel(RequestSequenceLabelEntity label);
     }
 }

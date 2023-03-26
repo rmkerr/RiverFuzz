@@ -15,11 +15,11 @@ alter table public.projects enable row level security;
 
 create table
 public.project_grants (
-    id bigint primary key generated always as identity,
     project_id bigint references projects ON DELETE CASCADE,
     user_id uuid references auth.users ON DELETE CASCADE,
     role text,
-    created_at timestamptz default now()
+    created_at timestamptz default now(),
+    primary key (project_id, user_id)
 );
 
 -- Allow only users with a project grant to access projects.

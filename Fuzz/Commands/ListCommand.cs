@@ -17,8 +17,9 @@ namespace Fuzz
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
 
-            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"));
-            client.Connect("test@example.com", "password").Wait();
+            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"),
+                "test@example.com", "password");
+            client.Connect().Wait();
             
             List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
 

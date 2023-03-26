@@ -72,13 +72,6 @@ namespace Fuzz
                 population.AddEndpoint(endpoint, new TokenNameBucketer());
             }
 
-            // Record the time we started this run.
-            FuzzerRunEntity runInfo = new FuzzerRunEntity();
-            runInfo.name = config.Value<string?>("RunName") ?? "Untitled Fuzzer Run";
-            runInfo.start_time = DateTime.Now;
-            runInfo.end_time = DateTime.MaxValue;
-            databaseHelper.AddFuzzerRun(runInfo);
-
             // TimeSpan used to stop the fuzzer.
             TimeSpan timeLimit = TimeSpan.FromMinutes(config.Value<int>("ExecutionTime"));
             Stopwatch runTime = new Stopwatch();
@@ -154,32 +147,9 @@ namespace Fuzz
                 generationStopwatch.Stop();
                 Console.WriteLine($"Generation {generation} completed in {generationStopwatch.ElapsedMilliseconds}ms");
 
-                FuzzerGenerationEntity genEntity = new FuzzerGenerationEntity
-                {
-                    population_size = population.Population.Count,
-                    run_position = generation,
-                    execution_time = generationStopwatch.Elapsed,
-                    executed_requests = requestCount,
-                    run_id = runInfo.id.Value
-                };
-                databaseHelper.AddFuzzerGeneration(genEntity);
-
                 Console.WriteLine($"Population size: {population.Population.Count}");
                 Console.WriteLine($"Requests per second: {requestCount / generationStopwatch.Elapsed.TotalSeconds}");
             }
-
-            runInfo.end_time = DateTime.Now;
-            databaseHelper.UpdateFuzzerRunEndTime(runInfo);
-
-            foreach (RequestSequence sequence in population.Population)
-            {
-                Response? finalResponse = sequence.GetLastResponse();
-                if (finalResponse != null)
-                {
-                    await databaseHelper.AddRequestSequence(sequence, runInfo);
-                }
-            }
-
 
             // Take the final endpoint from each sequence, then group them by the original endpoint without using linq.
             // Pretty print the results.
