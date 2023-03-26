@@ -1,32 +1,32 @@
 ﻿using Newtonsoft.Json.Linq;
 using CommandLine;
+using System.Threading.Tasks;
 
 namespace Fuzz
 {
     public class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             Parser.Default.ParseArguments<FuzzOptions,ListOptions,AddOptions>(args)
                 .MapResult(
                     // Fuzz action, actually runs the fuzzer.
-                    (FuzzOptions opts) => {
+                    async (FuzzOptions opts) => {
                         string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
                         JObject config = JObject.Parse(fuzzerConfig);
 
-                        Fuzzer.Fuzz(config).Wait(); // Only save to do this because it's a top level call. Otherwise, we'd want to use async/await.
-                        return 0;
+                        await Fuzzer.Fuzz(config); // Only save to do this because it's a top level call. Otherwise, we'd want to use async/await.
                     },
                     // List action, lists all known endpoints.
-                    (ListOptions opts) => {
-                        return ListCommand.List(opts);
+                    async (ListOptions opts) => {
+                        await ListCommand.List(opts); // Only save to do this because it's a top level call. Otherwise, we'd want to use async/await.
                     },
                     // Add action, adds new endpoints to the database.
-                    (AddOptions opts) => {
-                        return AddCommand.Add(opts);
+                    async (AddOptions opts) => {
+                        await AddCommand.Add(opts); // Only save to do this because it's a top level call. Otherwise, we'd want to use async/await.
                     },
-                    errs => 1
-                );
+                    errs => Task.CompletedTask
+                ).Wait();
         }
     }
 }

@@ -8,20 +8,21 @@ using Database.Entities;
 using Newtonsoft.Json.Linq;
 using CaptureParse.Parsers;
 using SupabaseConnector;
+using System.Threading.Tasks;
 
 namespace Fuzz
 {
 
     class AddCommand
     {
-        public static int Add(AddOptions opts)
+        public static async Task Add(AddOptions opts)
         {
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
             
             SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"),
                 "test@example.com", "password");
-            client.Connect().Wait();
+            await client.Connect();
 
             // Load all request tokenizers. Have to tokenize requests when we add them, so that
             // we can generate the unique ID for each endpoint. This allows us to deduplicate.
@@ -45,7 +46,7 @@ namespace Fuzz
             if (captureParse == null)
             {
                 Console.WriteLine($"Unknown endpoints format: {opts.EndpointsFormat}");
-                return 1;
+                return;
             }
 
             List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
@@ -55,17 +56,19 @@ namespace Fuzz
             {
                 endpoint.Tokenize(requestTokenizers, new List<IResponseTokenizer>());
                 string? signature = endpoint.EndpointSignature();
-                if (signature == null || client.GetEndpointBySignature(signature).Result.Count == 0)
+                if (signature == null)
+                    return;
+
+                List<KnownEndpointEntity> endpointEntities = await client.GetEndpointBySignature(signature);
+                if (endpointEntities.Count == 0)
                 {
                     Console.WriteLine($"Adding endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
-                    client.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint)).Wait();
+                    await client.AddEndpoint(KnownEndpointEntity.FromKnownEndpoint(endpoint));
                 }
                 else {
                     Console.WriteLine($"Skipping known endpoint: {endpoint.Request.Method} {endpoint.Request.Url.AbsoluteUri}");
                 }
             }
-
-            return 0;
         }
     }
 }

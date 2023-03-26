@@ -5,26 +5,30 @@ using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 using System.Linq;
 using SupabaseConnector;
+using System.Threading.Tasks;
+using Database.Entities;
 
 namespace Fuzz
 {
 
     class ListCommand
     {
-        public static int List(ListOptions opts)
+        public static async Task List(ListOptions opts)
         {
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
 
             SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"),
                 "test@example.com", "password");
-            client.Connect().Wait();
+            await client.Connect();
             
             List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
 
             Console.WriteLine("In Scope | ID | Method | URL");
 
-            client.GetAllEndpoints().Result.ForEach(endpoint =>
+            List<KnownEndpointEntity> endpoints  = await client.GetAllEndpoints();
+            
+            endpoints.ForEach(endpoint =>
             {
                 bool included = selectedEndpointIds.Contains(endpoint.id ?? -1);
                 if (!included)
@@ -32,7 +36,6 @@ namespace Fuzz
                 Console.WriteLine($"{(included ? "[*]" : "[ ]")} \t{endpoint.id}: \t{endpoint.method} \t{endpoint.url}");
                 Console.ResetColor();
             });
-            return 0;
         }
     }
 }
