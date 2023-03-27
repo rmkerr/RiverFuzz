@@ -20,8 +20,12 @@ namespace Fuzz
             string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
             JObject config = JObject.Parse(fuzzerConfig);
             
-            SupabaseClient client = new SupabaseClient(config.Value<string>("SupabaseUrl"), config.Value<string>("SupabaseKey"),
-                "test@example.com", "password");
+            SupabaseClient client = new SupabaseClient(
+                config.Value<string>("SupabaseUrl") ?? throw new Exception("Supabase URL not set"),
+                config.Value<string>("SupabaseKey") ?? throw new Exception("Supabase key not set"),
+                config.Value<string>("ProjectName") ?? throw new Exception("Project name not set"),
+                "test@example.com",
+                "password");
             await client.Connect();
 
             // Load all request tokenizers. Have to tokenize requests when we add them, so that

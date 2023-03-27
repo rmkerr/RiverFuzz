@@ -60,6 +60,7 @@ namespace Fuzz
             SupabaseClient supabase = new SupabaseClient(
                 config.Value<string>("SupabaseUrl") ?? throw new Exception("Supabase URL not set"),
                 config.Value<string>("SupabaseKey") ?? throw new Exception("Supabase key not set"),
+                config.Value<string>("ProjectName") ?? throw new Exception("Project name not set"),
                 "test@example.com",
                 "password");
 

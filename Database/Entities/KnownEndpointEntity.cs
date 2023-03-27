@@ -21,6 +21,8 @@ namespace Database.Entities
         // This aims to be a unique identifier for the endpoint, so that we can deduplicate.
         public string? signature { get; set; }
 
+        public int project_id { get; set; }
+
         public static KnownEndpointEntity FromKnownEndpoint(KnownEndpoint endpoint)
         {
             KnownEndpointEntity model = new KnownEndpointEntity();

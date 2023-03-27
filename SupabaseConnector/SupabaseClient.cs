@@ -1,4 +1,5 @@
 ﻿using Database.Entities;
+using Postgrest;
 
 namespace SupabaseConnector;
 
@@ -8,12 +9,19 @@ public class SupabaseClient
     private readonly string _supabaseKey;
     private readonly string _username;
     private readonly string _password;
-    private readonly Supabase.Client _supabaseClient;
 
-    public SupabaseClient(string supabaseUrl, string supabaseKey, string username, string password)
+    // The C# client works in terms of one project at a time.
+    private readonly string _project;
+    private int _projectId;
+
+    private readonly Supabase.Client _supabaseClient;
+    private readonly QueryOptions _insertOptions = new QueryOptions { Returning = QueryOptions.ReturnType.Representation };
+
+    public SupabaseClient(string supabaseUrl, string supabaseKey, string project, string username, string password)
     {
         _supabaseUrl = supabaseUrl;
         _supabaseKey = supabaseKey;
+        _project = project;
         _username = username;
         _password = password;
 
@@ -24,7 +32,8 @@ public class SupabaseClient
     {
         await _supabaseClient.InitializeAsync();
 
-        try {
+        try
+        {
             await _supabaseClient.Auth.SignIn(_username, _password);
         }
         catch (Exception e)
@@ -32,8 +41,14 @@ public class SupabaseClient
             // Retry. This can throw in C# and it will work as expected.
             await _supabaseClient.Auth.SignIn(_username, _password);
         }
+
+        var result = await _supabaseClient.From<ProjectEntity>().Select("*").Where(x => x.project_name == _project).Get();
+        _projectId = result.Models.First().id ?? throw new Exception("Could not get ID of project");
     }
 
+    /*
+     * Endpoints
+     */
     public async Task<List<KnownEndpointEntity>> GetAllEndpoints()
     {
         var result = await _supabaseClient.From<KnownEndpointEntity>().Select("*").Get();
@@ -42,19 +57,52 @@ public class SupabaseClient
 
     public async Task<List<KnownEndpointEntity>> GetEndpointBySignature(string signature)
     {
-        var result = await _supabaseClient.From<KnownEndpointEntity>().Select("*").Where(x => x.signature == signature).Get();
+        var result = await _supabaseClient
+            .From<KnownEndpointEntity>()
+            .Select("*")
+            .Where(x => x.signature == signature)
+            .Where(x => x.project_id == _projectId)
+            .Get();
         return result.Models;
     }
-    
+
     public async Task<KnownEndpointEntity> GetEndpointById(int id)
     {
-        var result = await _supabaseClient.From<KnownEndpointEntity>().Select("*").Where(x => x.id == id).Get();
+        var result = await _supabaseClient
+            .From<KnownEndpointEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Where(x => x.project_id == _projectId)
+            .Get();
         return result.Models.First();
     }
 
-    public async Task AddEndpoint(KnownEndpointEntity endpoint)
+    public async Task<int> AddEndpoint(KnownEndpointEntity endpoint)
     {
-        await _supabaseClient.From<KnownEndpointEntity>().Insert(endpoint);
+        endpoint.project_id = _projectId;
+        var result = await _supabaseClient.From<KnownEndpointEntity>().Insert(endpoint, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted endpoint");
+    }
+
+    /*
+     * Projects
+     */
+    public async Task<List<ProjectEntity>> GetAllProjects()
+    {
+        var result = await _supabaseClient.From<ProjectEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<ProjectEntity> GetProjectById(int id)
+    {
+        var result = await _supabaseClient.From<ProjectEntity>().Select("*").Where(x => x.id == id).Get();
+        return result.Models.First();
+    }
+
+    public async Task<int> AddProject(ProjectEntity project)
+    {
+        var result = await _supabaseClient.From<ProjectEntity>().Insert(project, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted project");
     }
 
 }
