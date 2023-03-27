@@ -1,7 +1,0 @@
-{
-  "Target": "http://100.115.96.38",
-  "TargetEndpoints": [ 1, 2, 3 ],
-  "Generations": 1,
-  "RunName": "Simplification Test -- Full Endpoint Set",
-  "DatabasePath":"gitlab.sqlite3"
-}
