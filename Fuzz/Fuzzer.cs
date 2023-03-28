@@ -14,6 +14,7 @@ using CaptureParse.Loaders;
 using System.IO;
 using System.Linq;
 using SupabaseConnector;
+using Database.Entities;
 
 namespace Fuzz
 {
@@ -79,10 +80,10 @@ namespace Fuzz
                 population.AddEndpoint(endpoint, new TokenNameBucketer());
             }
 
-            // TimeSpan used to stop the fuzzer.
-            TimeSpan timeLimit = TimeSpan.FromMinutes(config.Value<int>("ExecutionTime"));
-            Stopwatch runTime = new Stopwatch();
-            runTime.Start();
+            // Record the time we started.
+            RunEntity runData = new RunEntity();
+            runData.start_time = DateTime.Now;
+            runData.name = $"{config.Value<string>("RunName")} {runData.start_time}";
 
             // In each generation, we will:
             // 1: Generate a new set of viable sequences by mutating the existing population.
@@ -157,6 +158,9 @@ namespace Fuzz
                 Console.WriteLine($"Population size: {population.Population.Count}");
                 Console.WriteLine($"Requests per second: {requestCount / generationStopwatch.Elapsed.TotalSeconds}");
             }
+
+            runData.end_time = DateTime.Now;
+            await supabase.AddRun(runData);
 
             // Take the final endpoint from each sequence, then group them by the original endpoint without using linq.
             // Pretty print the results.

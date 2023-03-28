@@ -105,4 +105,26 @@ public class SupabaseClient
         return result.Models.First().id ?? throw new Exception("Could not get ID of inserted project");
     }
 
+    /*
+    * Runs
+    */
+    public async Task<List<RunEntity>> GetAllRuns()
+    {
+        var result = await _supabaseClient.From<RunEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<RunEntity> GetRunById(int id)
+    {
+        var result = await _supabaseClient.From<RunEntity>().Select("*").Where(x => x.id == id).Get();
+        return result.Models.First();
+    }
+
+    public async Task<int> AddRun(RunEntity run)
+    {
+        run.project_id = _projectId;
+        var result = await _supabaseClient.From<RunEntity>().Insert(run, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted run");
+    }
+
 }

@@ -1,11 +1,10 @@
-
 /*
  -------------------------------------------------------
  Projects & Project grants.
-
+ 
  Stores metadata about projects. This section also has
  the project grants table because it's a many-to-many.
-
+ 
  RLS policies:
  Projects are visible and editable by those with grants.
  Grants are visible only to their owners.
@@ -20,7 +19,8 @@ create table
 
 
 alter table
- public.projects enable row level security;
+  public.projects enable row level security;
+
 
 create table
   public.project_grants (
@@ -35,10 +35,12 @@ create table
 alter table
   public.project_grants enable row level security;
 
+
 create policy
   "public.project_grants select" on public.project_grants for
 SELECT
   using (user_id = auth.uid());
+
 
 create policy
   "public.projects select" on public.projects for ALL using (
@@ -57,15 +59,14 @@ create policy
 /*
  -------------------------------------------------------
  Endpoints.
-
+ 
  Stores known endpoints for a project.
-
+ 
  RLS policies:
  Endpoints are visible and editable by those with access
  to the project.
  -------------------------------------------------------
  */
-
 CREATE TABLE
   endpoints (
     id bigint primary key generated always as identity,
@@ -93,6 +94,42 @@ create policy
         public.project_grants
       where
         project_id = endpoints.project_id
+        and user_id = auth.uid()
+    )
+  );
+
+/*
+ -------------------------------------------------------
+ Runs.
+
+ Stores details about a single run.
+
+ RLS policies:
+ Runs are visible and editable by those with access
+ to the project.
+ -------------------------------------------------------
+ */
+CREATE TABLE
+runs (
+  id bigint primary key generated always as identity,
+  project_id bigint references projects ON DELETE CASCADE,
+  name TEXT,
+  start_time timestamptz,
+  end_time timestamptz
+);
+
+alter table
+  public.runs enable row level security;
+
+create policy
+  "public.runs all" on public.runs for ALL using (
+    exists(
+      select
+        1
+      from
+        public.project_grants
+      where
+        project_id = runs.project_id
         and user_id = auth.uid()
     )
   );
