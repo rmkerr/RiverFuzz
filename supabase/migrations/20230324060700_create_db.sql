@@ -1,7 +1,15 @@
--- Public parts of the DB schema. These are accessible via the API, with RLS.
+
 /*
- Projects table.
- Stores metadata about projects.
+ -------------------------------------------------------
+ Projects & Project grants.
+
+ Stores metadata about projects. This section also has
+ the project grants table because it's a many-to-many.
+
+ RLS policies:
+ Projects are visible and editable by those with grants.
+ Grants are visible only to their owners.
+ -------------------------------------------------------
  */
 create table
   public.projects (
@@ -11,9 +19,8 @@ create table
   );
 
 
---alter table
---  public.projects enable row level security;
-
+alter table
+ public.projects enable row level security;
 
 create table
   public.project_grants (
@@ -25,27 +32,40 @@ create table
   );
 
 
---alter table
---  public.project_grants enable row level security;
+alter table
+  public.project_grants enable row level security;
+
+create policy
+  "public.project_grants select" on public.project_grants for
+SELECT
+  using (user_id = auth.uid());
+
+create policy
+  "public.projects select" on public.projects for ALL using (
+    exists(
+      select
+        1
+      from
+        public.project_grants
+      where
+        project_grants.project_id = projects.id
+        and project_grants.user_id = auth.uid()
+    )
+  );
 
 
--- Allow only users with a project grant to access projects.
--- create policy
---   "public.projects select" on public.projects for ALL using (
---     exists(
---       select
---         1
---       from
---         public.project_grants
---       where
---         project_id = projects.id
---         and user_id = auth.uid()
---     )
---   );
+/*
+ -------------------------------------------------------
+ Endpoints.
 
+ Stores known endpoints for a project.
 
--- Allow users to see their own grants, plus all the grants
--- for the projects they themselves are in.
+ RLS policies:
+ Endpoints are visible and editable by those with access
+ to the project.
+ -------------------------------------------------------
+ */
+
 CREATE TABLE
   endpoints (
     id bigint primary key generated always as identity,
@@ -59,7 +79,7 @@ CREATE TABLE
   );
 
 
-/*alter table
+alter table
   public.endpoints enable row level security;
 
 
@@ -75,4 +95,4 @@ create policy
         project_id = endpoints.project_id
         and user_id = auth.uid()
     )
-  );*/
+  );
