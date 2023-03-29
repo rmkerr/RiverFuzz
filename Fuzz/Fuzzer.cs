@@ -15,6 +15,7 @@ using System.IO;
 using System.Linq;
 using SupabaseConnector;
 using Database.Entities;
+using Fuzz.Output;
 
 namespace Fuzz
 {
@@ -160,57 +161,15 @@ namespace Fuzz
             }
 
             runData.end_time = DateTime.Now;
-            await supabase.AddRun(runData);
+            int runID = await supabase.AddRun(runData);
 
-            // Take the final endpoint from each sequence, then group them by the original endpoint without using linq.
-            // Pretty print the results.
-            Dictionary<Request, List<RequestSequence>> sequencesByEndpoint = new Dictionary<Request, List<RequestSequence>>();
-            foreach (RequestSequence sequence in population.Population)
+            List<IResultWriter> resultWriters = new List<IResultWriter>();
+            //resultWriters.Add(new SupabaseResultWriter(supabase, runID));
+            resultWriters.Add(new ConsoleResultWriter());
+
+            foreach (IResultWriter writer in resultWriters)
             {
-                Request? lastRequest = sequence.GetLastRequest();
-
-                // Population always has a single null request as a seed for totally new sequences.
-                if (lastRequest != null)
-                {
-                    var endpoint = lastRequest.OriginalEndpoint;
-                    if (!sequencesByEndpoint.ContainsKey(endpoint))
-                    {
-                        sequencesByEndpoint[endpoint] = new List<RequestSequence>();
-                    }
-                    sequencesByEndpoint[endpoint].Add(sequence);
-                }
-            }
-
-            foreach (Request endpoint in sequencesByEndpoint.Keys)
-            {
-                Console.WriteLine($"\n\n----------------------------------------------------------------------------------");
-                Console.WriteLine($"Results for endpoint {endpoint.Method} {endpoint.Url.PathAndQuery}");
-                Console.WriteLine($"----------------------------------------------------------------------------------");
-                int counter = 0;
-                foreach (RequestSequence sequence in sequencesByEndpoint[endpoint])
-                {
-                    Console.WriteLine($"Discovered Behavior {++counter}");
-                    Console.WriteLine(sequence);
-
-                    // TODO: add verbose logging mode
-                    // foreach(var Debug in sequence.GetDebugMetadata()) {
-                    //     Console.WriteLine(Debug.Type + ": " + Debug.Content);
-                    // }
-                    Console.WriteLine("Sample content:");
-                    Console.BackgroundColor = ConsoleColor.DarkGray;
-                    Console.ForegroundColor = ConsoleColor.Black;
-
-                    // Print first 100 characters of the content of the last response.
-                    string content = sequence.GetLastResponse()?.Content ?? "";
-                    if (content.Length > 100)
-                    {
-                        content = content.Substring(0, 100) + "...";
-                    }
-                    Console.Write(content);
-                    Console.ResetColor();
-
-                    Console.WriteLine("\n");
-                }
+                writer.WriteOutput(population);
             }
 
         }

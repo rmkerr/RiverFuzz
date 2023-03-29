@@ -126,5 +126,53 @@ public class SupabaseClient
         var result = await _supabaseClient.From<RunEntity>().Insert(run, _insertOptions);
         return result.Models.First().id ?? throw new Exception("Could not get ID of inserted run");
     }
+    /*
+     * Found Behaviors
+     */
+    public async Task<List<FoundBehaviorEntity>> GetAllBehaviors()
+    {
+        var result = await _supabaseClient.From<FoundBehaviorEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<FoundBehaviorEntity>> GetBehaviorsByEndpointId(int endpointId)
+    {
+        var result = await _supabaseClient
+            .From<FoundBehaviorEntity>()
+            .Select("*")
+            .Where(x => x.endpoint_id == endpointId)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<List<FoundBehaviorEntity>> GetBehaviorsByRunId(int runId)
+    {
+        var result = await _supabaseClient
+            .From<FoundBehaviorEntity>()
+            .Select("*")
+            .Where(x => x.run_id == runId)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<FoundBehaviorEntity> GetBehaviorById(int id)
+    {
+        var result = await _supabaseClient
+            .From<FoundBehaviorEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models.First();
+    }
+
+    public async Task<int> AddBehavior(FoundBehaviorEntity behavior)
+    {
+        behavior.project_id = _projectId;
+        var result = await _supabaseClient.From<FoundBehaviorEntity>().Insert(behavior, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted behavior");
+    }
 
 }

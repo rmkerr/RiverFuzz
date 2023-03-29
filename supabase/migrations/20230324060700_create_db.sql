@@ -133,3 +133,23 @@ create policy
         and user_id = auth.uid()
     )
   );
+
+/*
+ -------------------------------------------------------
+ Behaviors.
+
+ Stores metadata about a discovered behavior.
+
+ RLS policies:
+ 
+ -------------------------------------------------------
+ */
+
+CREATE TABLE
+behaviors (
+  id bigint primary key generated always as identity,
+  project_id bigint references projects ON DELETE CASCADE,
+  run_id bigint references runs ON DELETE CASCADE,
+  endpoint_id bigint references endpoints ON DELETE CASCADE,
+  stage_count int
+);
