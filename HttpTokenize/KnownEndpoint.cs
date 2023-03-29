@@ -17,6 +17,8 @@ namespace HttpTokenize
             Response = response;
             InputTokens = null;
             OutputTokens = null;
+
+            Request.OriginalEndpoint = this;
         }
 
         public void Tokenize(List<IRequestTokenizer> requestTokenizers, List<IResponseTokenizer> responseTokenizers)

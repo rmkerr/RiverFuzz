@@ -19,7 +19,6 @@ namespace HttpTokenize
             Url = url;
             Content = content;
             Headers = new Dictionary<string, List<string>>();
-            original = this;
         }
 
         public Request Clone()
@@ -30,7 +29,7 @@ namespace HttpTokenize
             {
                 clone.Headers.Add(headerName, new List<string>(Headers[headerName]));
             }
-            clone.original = original;
+            clone.OriginalEndpoint = OriginalEndpoint;
 
             return clone;
         }
@@ -79,11 +78,10 @@ namespace HttpTokenize
         public HttpMethod Method { get; set; }
         public string? Content { get; set; }
         public Dictionary<string, List<string>> Headers { get; set; }
-        public Request OriginalEndpoint { get { return original; } }
 
         // Used to track the source endpoint that this request is a 
         // variation of. Useful when bucketing.
-        internal Request original;
+        public KnownEndpoint OriginalEndpoint { get; set; }
 
         // ID that uniquely identifies this request. Primarily used by database.
         public int? Id { get; set; }

@@ -72,7 +72,7 @@ namespace Population.Bucketers
             {
                 if (!AllDistinctBuckets.Contains(sb.ToString()))
                 {
-                    Console.WriteLine($"Found new behavior on endpoint {sequence.GetLastRequest().OriginalEndpoint.Url.AbsolutePath}");
+                    Console.WriteLine($"Found new behavior on endpoint {sequence.GetLastRequest().OriginalEndpoint.Request.Url.AbsolutePath}");
                     AllDistinctBuckets.Add(sb.ToString());
                 }
                 Sorted.Add(sb.ToString(), new List<RequestSequence>());

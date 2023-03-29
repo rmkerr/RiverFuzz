@@ -11,7 +11,7 @@ namespace Fuzz.Output
         {
             // Take the final endpoint from each sequence, then group them by the original endpoint without using linq.
             // Pretty print the results.
-            Dictionary<Request, List<RequestSequence>> sequencesByEndpoint = new Dictionary<Request, List<RequestSequence>>();
+            Dictionary<KnownEndpoint, List<RequestSequence>> sequencesByEndpoint = new Dictionary<KnownEndpoint, List<RequestSequence>>();
             foreach (RequestSequence sequence in population.Population)
             {
                 Request? lastRequest = sequence.GetLastRequest();
@@ -28,10 +28,10 @@ namespace Fuzz.Output
                 }
             }
 
-            foreach (Request endpoint in sequencesByEndpoint.Keys)
+            foreach (KnownEndpoint endpoint in sequencesByEndpoint.Keys)
             {
                 Console.WriteLine($"\n\n----------------------------------------------------------------------------------");
-                Console.WriteLine($"Results for endpoint {endpoint.Method} {endpoint.Url.PathAndQuery}");
+                Console.WriteLine($"Results for endpoint {endpoint.Request.Method} {endpoint.Request.Url.PathAndQuery}");
                 Console.WriteLine($"----------------------------------------------------------------------------------");
                 int counter = 0;
                 foreach (RequestSequence sequence in sequencesByEndpoint[endpoint])

@@ -16,13 +16,13 @@ namespace Population
         // Maps from each endpoint to all request sequences ending in that request.
         // private Dictionary<Request, List<RequestSequence>> AllKnownSequences;
         // Per-endpoint bucketer configuration.
-        private Dictionary<Request, IBucketer> Bucketers;
+        private Dictionary<KnownEndpoint, IBucketer> Bucketers;
 
         public PopulationManager()
         {
             Endpoints = new List<KnownEndpoint>();
             Population = new List<RequestSequence>();
-            Bucketers = new Dictionary<Request, IBucketer>();
+            Bucketers = new Dictionary<KnownEndpoint, IBucketer>();
             // AllKnownSequences = new Dictionary<Request, List<RequestSequence>>();
 
             // We always need the option of starting from an empty sequence.
