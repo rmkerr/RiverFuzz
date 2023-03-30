@@ -58,14 +58,13 @@ namespace CaptureParse.Loaders
             }
 
             Request request = new Request(url, method, content);
-            request.Id = id;
 
             foreach (string key in headers.Keys)
             {
                 request.Headers.Add(key, headers[key]);
             }
 
-            return new KnownEndpoint(request, null);
+            return new KnownEndpoint(request, null, id);
         }
     }
 }

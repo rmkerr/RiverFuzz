@@ -164,12 +164,12 @@ namespace Fuzz
             int runID = await supabase.AddRun(runData);
 
             List<IResultWriter> resultWriters = new List<IResultWriter>();
-            //resultWriters.Add(new SupabaseResultWriter(supabase, runID));
+            resultWriters.Add(new SupabaseResultWriter(supabase, runID));
             resultWriters.Add(new ConsoleResultWriter());
 
             foreach (IResultWriter writer in resultWriters)
             {
-                writer.WriteOutput(population);
+                await writer.WriteOutput(population);
             }
 
         }

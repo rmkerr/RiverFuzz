@@ -2,12 +2,13 @@ using System;
 using HttpTokenize;
 using Population;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Fuzz.Output
 {
     public class ConsoleResultWriter : IResultWriter
     {
-        public void WriteOutput(PopulationManager population)
+        public async Task WriteOutput(PopulationManager population)
         {
             // Take the final endpoint from each sequence, then group them by the original endpoint without using linq.
             // Pretty print the results.

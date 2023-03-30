@@ -8,15 +8,36 @@ namespace HttpTokenize
 {
     public class KnownEndpoint
     {
+        private int? _id; // For storing database ID.
         public Request Request { get; }
         public Response Response { get; }
 
-        public KnownEndpoint(Request request, Response response)
+        public TokenCollection? InputTokens { get; set; }
+        public TokenCollection? OutputTokens { get; set; }
+
+        public int? Id
+        {
+            get
+            {
+                return _id;
+            }
+            set
+            {
+                if (_id != null)
+                {
+                    throw new InvalidOperationException("Cannot set ID of KnownEndpoint more than once.");
+                }
+                _id = value;
+            }
+        }
+
+        public KnownEndpoint(Request request, Response response, int? id = null)
         {
             Request = request;
             Response = response;
             InputTokens = null;
             OutputTokens = null;
+            _id = id;
 
             Request.OriginalEndpoint = this;
         }
@@ -48,8 +69,5 @@ namespace HttpTokenize
             }
             return builder.ToString();
         }
-
-        public TokenCollection? InputTokens { get; set; }
-        public TokenCollection? OutputTokens { get; set; }
     }
 }
