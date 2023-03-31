@@ -198,3 +198,19 @@ behavior_stages (
   response_headers TEXT,
   response_body TEXT
 );
+
+alter table
+  public.behavior_stages enable row level security;
+
+create policy
+  "public.behavior_stages all" on public.behavior_stages for ALL using (
+    exists(
+      select
+        1
+      from
+        public.project_grants
+      where
+        project_id = behavior_stages.project_id
+        and user_id = auth.uid()
+    )
+  );
