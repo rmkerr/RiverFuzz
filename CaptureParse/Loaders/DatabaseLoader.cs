@@ -36,9 +36,8 @@ namespace CaptureParse.Loaders
             KnownEndpointEntity model = await DbHelper.GetEndpointById(id);
 
             HttpMethod method = new HttpMethod(model.method);
-            Uri rawUrl = new Uri(model.url);
             Uri url = new Uri(Host.GetComponents(UriComponents.SchemeAndServer, UriFormat.UriEscaped)
-                              + rawUrl.GetComponents(UriComponents.PathAndQuery, UriFormat.UriEscaped));
+                              + model.url);
             string content = model.content;
 
             Dictionary<string, List<string>> headers = new Dictionary<string, List<string>>();

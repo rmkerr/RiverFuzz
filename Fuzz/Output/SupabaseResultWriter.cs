@@ -43,7 +43,7 @@ namespace Fuzz.Output
                     entity.behavior_id = behaviorId;
                     entity.stage_index = i;
                     entity.request_method = stage.Request.Method.ToString();
-                    entity.request_url = stage.Request.Url.ToString();
+                    entity.request_url = stage.Request.Url.GetComponents(UriComponents.PathAndQuery, UriFormat.UriEscaped);
                     entity.request_headers = string.Join(Environment.NewLine, stage.Request.Headers);
                     entity.request_body = stage.Request.Content;
                     entity.response_status_code = sequence.GetResponses()[i].Status.ToString();

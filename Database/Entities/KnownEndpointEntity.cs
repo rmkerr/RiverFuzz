@@ -26,7 +26,7 @@ namespace Database.Entities
         public static KnownEndpointEntity FromKnownEndpoint(KnownEndpoint endpoint)
         {
             KnownEndpointEntity model = new KnownEndpointEntity();
-            model.url = endpoint.Request.Url.AbsoluteUri;
+            model.url = endpoint.Request.Url.GetComponents(UriComponents.PathAndQuery, UriFormat.UriEscaped);
             model.method = endpoint.Request.Method.ToString();
 
             StringBuilder sb = new StringBuilder();
