@@ -153,3 +153,19 @@ behaviors (
   endpoint_id bigint references endpoints ON DELETE CASCADE,
   stage_count int
 );
+
+alter table
+  public.behaviors enable row level security;
+
+create policy
+  "public.behaviors all" on public.behaviors for ALL using (
+    exists(
+      select
+        1
+      from
+        public.project_grants
+      where
+        project_id = behaviors.project_id
+        and user_id = auth.uid()
+    )
+  );
