@@ -141,7 +141,8 @@ create policy
  Stores metadata about a discovered behavior.
 
  RLS policies:
- 
+ Behaviors are visible and editable by those with access
+ to the project.
  -------------------------------------------------------
  */
 
@@ -169,3 +170,31 @@ create policy
         and user_id = auth.uid()
     )
   );
+
+/*
+ -------------------------------------------------------
+ Behavior Stage.
+
+ Stores request/response pairs for a discovered behavior.
+
+ RLS policies:
+ Behaviors are visible and editable by those with access
+ to the project.
+ -------------------------------------------------------
+ */
+
+CREATE TABLE
+behavior_stages (
+  id bigint primary key generated always as identity,
+  project_id bigint references projects ON DELETE CASCADE,
+  run_id bigint references runs ON DELETE CASCADE,
+  behavior_id bigint references behaviors ON DELETE CASCADE,
+  stage_index int,
+  request_method TEXT,
+  request_url TEXT,
+  request_headers TEXT,
+  request_body TEXT,
+  response_status_code TEXT,
+  response_headers TEXT,
+  response_body TEXT
+);

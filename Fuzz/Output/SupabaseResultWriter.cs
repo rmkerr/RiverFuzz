@@ -33,7 +33,24 @@ namespace Fuzz.Output
                 behavior.endpoint_id = endpoint.Id ?? throw new InvalidOperationException("Endpoint ID is null");
                 behavior.stage_count = sequence.StageCount();
                 
-                await _client.AddBehavior(behavior);
+                int behaviorId = await _client.AddBehavior(behavior);
+
+                for (int i = 0; i < sequence.StageCount(); i++)
+                {
+                    Stage stage = sequence.Get(i);
+                    BehaviorStageEntity entity = new BehaviorStageEntity();
+                    entity.run_id = _runId;
+                    entity.behavior_id = behaviorId;
+                    entity.stage_index = i;
+                    entity.request_method = stage.Request.Method.ToString();
+                    entity.request_url = stage.Request.Url.ToString();
+                    entity.request_headers = string.Join(Environment.NewLine, stage.Request.Headers);
+                    entity.request_body = stage.Request.Content;
+                    entity.response_status_code = sequence.GetResponses()[i].Status.ToString();
+                    entity.response_headers = string.Join(Environment.NewLine, sequence.GetResponses()[i].Headers);;
+                    entity.response_body = sequence.GetResponses()[i].Content;
+                    await _client.AddBehaviorStage(entity);
+                }
             }
         }
     }

@@ -175,4 +175,42 @@ public class SupabaseClient
         return result.Models.First().id ?? throw new Exception("Could not get ID of inserted behavior");
     }
 
+    /*
+     * Behavior stages
+     */
+
+    public async Task<List<BehaviorStageEntity>> GetAllBehaviorStages()
+    {
+        var result = await _supabaseClient.From<BehaviorStageEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<BehaviorStageEntity>> GetBehaviorStagesByBehaviorId(int behaviorId)
+    {
+        var result = await _supabaseClient
+            .From<BehaviorStageEntity>()
+            .Select("*")
+            .Where(x => x.behavior_id == behaviorId)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<BehaviorStageEntity> GetBehaviorStageById(int id)
+    {
+        var result = await _supabaseClient
+            .From<BehaviorStageEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models.First();
+    }
+
+    public async Task<int> AddBehaviorStage(BehaviorStageEntity behaviorStage)
+    {
+        behaviorStage.project_id = _projectId;
+        var result = await _supabaseClient.From<BehaviorStageEntity>().Insert(behaviorStage, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted behavior stage");
+    }
 }
