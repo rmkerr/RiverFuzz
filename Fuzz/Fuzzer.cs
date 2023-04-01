@@ -16,12 +16,13 @@ using System.Linq;
 using SupabaseConnector;
 using Database.Entities;
 using Fuzz.Output;
+using Microsoft.Extensions.Configuration;
 
 namespace Fuzz
 {
     class Fuzzer
     {
-        public static async Task Fuzz(JObject config)
+        public static async Task Fuzz(FuzzOptions opts, IConfiguration config)
         {
             // Set up HttpClient.
             HttpClientHandler handler = new HttpClientHandler();
@@ -60,17 +61,18 @@ namespace Fuzz
 
 
             SupabaseClient supabase = new SupabaseClient(
-                config.Value<string>("SupabaseUrl") ?? throw new Exception("Supabase URL not set"),
-                config.Value<string>("SupabaseKey") ?? throw new Exception("Supabase key not set"),
-                config.Value<string>("ProjectName") ?? throw new Exception("Project name not set"),
-                "test@example.com",
-                "password");
+                config["SupabaseUrl"] ?? throw new Exception("Supabase URL not set"),
+                config["SupabaseKey"] ?? throw new Exception("Supabase key not set"),
+                config["ProjectName"] ?? throw new Exception("Project name not set"),
+                config["SupabaseLogin"] ?? throw new Exception("Supabase login not set"),
+                config["SupabasePassword"] ?? throw new Exception("Supabase password not set"));
 
             await supabase.Connect();
 
             // Parse the list of endpoints we should include in this run, then load them.
-            DatabaseLoader databaseParse = new DatabaseLoader(supabase, config.Value<string>("Target"));
-            List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
+            DatabaseLoader databaseParse = new DatabaseLoader(supabase, config["Target"]);
+            //List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
+            List<int> endpointIds = config.GetSection("TargetEndpoints").Get<int[]>().Select(x => (int)x).ToList();
             List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
 
             // Add the endpoints to the population and set up bucketers.
@@ -84,7 +86,7 @@ namespace Fuzz
             // Record the time we started.
             RunEntity runData = new RunEntity();
             runData.start_time = DateTime.Now;
-            runData.name = $"{config.Value<string>("RunName")} {runData.start_time}";
+            runData.name = $"{config["RunName"]} {runData.start_time}";
 
             // In each generation, we will:
             // 1: Generate a new set of viable sequences by mutating the existing population.
@@ -92,7 +94,7 @@ namespace Fuzz
             // 3: Bucket the results.
             // 4: Keep the shortest sequences from each bucket.
             // 5: Repeat with the new population.
-            for (int generation = 0; generation < config.Value<int>("Generations"); generation++)
+            for (int generation = 0; generation < opts.Generations; generation++)
             {
                 Console.WriteLine("\n\n----------------------------------------------------------------------------------");
                 Console.WriteLine($"Generation {generation}");

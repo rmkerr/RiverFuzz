@@ -7,23 +7,21 @@ using System.Linq;
 using SupabaseConnector;
 using System.Threading.Tasks;
 using Database.Entities;
+using Microsoft.Extensions.Configuration;
 
 namespace Fuzz
 {
 
     class ListCommand
     {
-        public static async Task List(ListOptions opts)
+        public static async Task List(ListOptions opts, IConfiguration config)
         {
-            string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
-            JObject config = JObject.Parse(fuzzerConfig);
-
             SupabaseClient client = new SupabaseClient(
-                config.Value<string>("SupabaseUrl") ?? throw new Exception("Supabase URL not set"),
-                config.Value<string>("SupabaseKey") ?? throw new Exception("Supabase key not set"),
-                config.Value<string>("ProjectName") ?? throw new Exception("Project name not set"),
-                "test@example.com",
-                "password");
+                config["SupabaseUrl"] ?? throw new Exception("Supabase URL not set"),
+                config["SupabaseKey"] ?? throw new Exception("Supabase key not set"),
+                config["ProjectName"] ?? throw new Exception("Project name not set"),
+                config["SupabaseLogin"] ?? throw new Exception("Supabase login not set"),
+                config["SupabasePassword"] ?? throw new Exception("Supabase password not set"));
             await client.Connect();
             
             List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();

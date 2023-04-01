@@ -81,7 +81,7 @@ Once you are done you can close the browser, and navigate to the proxy -> http h
 
 ## Write the config
 
-See `./Fuzz/juiceshop.json` for an example.
+See `./Fuzz/appsettings.json` for an example.
 
 This file is intended to hold the "static" config options, the rest being collected in the command line arguments. Some of these should be moved to command line args, it just hasn't happened yet. The most awkward thing in this config is the `TargetEndpoints` field, which refers to the IDs of all of the endpoints that should be tested... more on these later, but there is a work item to fix this.
 
@@ -92,7 +92,7 @@ If testing on the juice shop, just update `Target` to point to the URL of the ap
 The fuzzer currently stores the results and example requests in a database. This is kind of pointless right now, but is important for some future features. To initialize the data run:
 _Update the paths here as necessary to match where you added examples._
 ```cmd
-dotnet run add --config juiceshop.json --format burp --path /Users/mkerr/Projects/RiverFuzz/Resources/JuiceShop/requests
+dotnet run add --format burp --path /Users/mkerr/Projects/RiverFuzz/Resources/JuiceShop/requests
 ```
 
 This should print the friendly names of all the endpoints you added.
@@ -104,7 +104,7 @@ Sometimes you do not want to run the fuzzer on all endpoints. For example, the J
 To obtain the list of all known endpoints and their IDs, run the command
 
 ```cmd
-dotnet run list --config ./juiceshop.json
+dotnet run list
 
 In Scope | ID | Method | URL
 [ ]     1:      POST    http://100.117.194.67:3000/api/Feedbacks/
@@ -126,7 +126,7 @@ This gives you a list of the imported examples, and their IDs. Edit the `TargetE
 ## Run the fuzzer
 
 ```cmd
-dotnet run fuzz --config ./juiceshop.json
+dotnet run fuzz
 ```
 
 The fuzzer should run from here. It's pretty verbose, so don't worry if you see some warning messages. When the run completes it should print all the discovered behavior. If you don't get interesting results, try adding more endpoints. If you get ugly, long sequences that are unnecessarily complex, try running the fuzzer for longer.

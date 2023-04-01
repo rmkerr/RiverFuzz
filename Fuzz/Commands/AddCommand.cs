@@ -9,23 +9,21 @@ using Newtonsoft.Json.Linq;
 using CaptureParse.Parsers;
 using SupabaseConnector;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
 
 namespace Fuzz
 {
 
     class AddCommand
     {
-        public static async Task Add(AddOptions opts)
-        {
-            string fuzzerConfig = System.IO.File.ReadAllText(opts.ConfigPath);
-            JObject config = JObject.Parse(fuzzerConfig);
-            
+        public static async Task Add(AddOptions opts, IConfiguration config)
+        {   
             SupabaseClient client = new SupabaseClient(
-                config.Value<string>("SupabaseUrl") ?? throw new Exception("Supabase URL not set"),
-                config.Value<string>("SupabaseKey") ?? throw new Exception("Supabase key not set"),
-                config.Value<string>("ProjectName") ?? throw new Exception("Project name not set"),
-                "test@example.com",
-                "password");
+                config["SupabaseUrl"] ?? throw new Exception("Supabase URL not set"),
+                config["SupabaseKey"] ?? throw new Exception("Supabase key not set"),
+                config["ProjectName"] ?? throw new Exception("Project name not set"),
+                config["SupabaseLogin"] ?? throw new Exception("Supabase login not set"),
+                config["SupabasePassword"] ?? throw new Exception("Supabase password not set"));
             await client.Connect();
 
             // Load all request tokenizers. Have to tokenize requests when we add them, so that
@@ -54,7 +52,7 @@ namespace Fuzz
             }
 
             List<KnownEndpoint> endpoints = captureParse.LoadRequestsFromDirectory(
-                opts.EndpointsPath, config.Value<string>("Target")); // TODO: Need to remove target here.
+                opts.EndpointsPath, config["Target"]); // TODO: Need to remove target here.
 
             foreach (KnownEndpoint endpoint in endpoints)
             {
