@@ -10,7 +10,7 @@ const Home = () => {
   return (
     <div className={styles.container}>
       {!session ? (
-        <div className={styles.auth}><Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} theme="dark" /></div>
+        <div className={styles.auth}><Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} theme="dark" providers={[]}/></div>
       ) : (
         <p>Account page will go here.</p>
       )}
