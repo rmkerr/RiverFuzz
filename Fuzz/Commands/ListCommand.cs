@@ -8,6 +8,8 @@ using SupabaseConnector;
 using System.Threading.Tasks;
 using Database.Entities;
 using Microsoft.Extensions.Configuration;
+using CaptureParse.Loaders;
+using HttpTokenize;
 
 namespace Fuzz
 {
@@ -23,8 +25,9 @@ namespace Fuzz
                 config["SupabaseLogin"] ?? throw new Exception("Supabase login not set"),
                 config["SupabasePassword"] ?? throw new Exception("Supabase password not set"));
             await client.Connect();
-            
-            List<int> selectedEndpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
+
+            DatabaseLoader databaseParse = new DatabaseLoader(client, config["Target"]);
+            List<KnownEndpoint> includedEndpoints = await databaseParse.LoadWithConfiguration(config["TargetConfig"]);
 
             Console.WriteLine("In Scope | ID | Method | URL");
 
@@ -32,7 +35,7 @@ namespace Fuzz
             
             endpoints.ForEach(endpoint =>
             {
-                bool included = selectedEndpointIds.Contains(endpoint.id ?? -1);
+                bool included = includedEndpoints.Any(e => e.Id == endpoint.id);
                 if (!included)
                     Console.ForegroundColor = ConsoleColor.DarkGray;
                 Console.WriteLine($"{(included ? "[*]" : "[ ]")} \t{endpoint.id}: \t{endpoint.method} \t{endpoint.url}");

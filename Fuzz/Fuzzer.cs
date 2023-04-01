@@ -9,10 +9,8 @@ using Generators;
 using Population.Bucketers;
 using Population;
 using System.Diagnostics;
-using Newtonsoft.Json.Linq;
 using CaptureParse.Loaders;
 using System.IO;
-using System.Linq;
 using SupabaseConnector;
 using Database.Entities;
 using Fuzz.Output;
@@ -69,11 +67,9 @@ namespace Fuzz
 
             await supabase.Connect();
 
-            // Parse the list of endpoints we should include in this run, then load them.
+            // Load the configuration for the endpoints we want to fuzz.
             DatabaseLoader databaseParse = new DatabaseLoader(supabase, config["Target"]);
-            //List<int> endpointIds = config["TargetEndpoints"].Select(x => (int)x).ToList();
-            List<int> endpointIds = config.GetSection("TargetEndpoints").Get<int[]>().Select(x => (int)x).ToList();
-            List<KnownEndpoint> endpoints = await databaseParse.LoadEndpointsById(endpointIds);
+            List<KnownEndpoint> endpoints = await databaseParse.LoadWithConfiguration(config["TargetConfig"]);
 
             // Add the endpoints to the population and set up bucketers.
             PopulationManager population = new PopulationManager();

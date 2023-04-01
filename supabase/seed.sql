@@ -14,3 +14,7 @@ ON CONFLICT (id, provider) DO NOTHING;
 insert into public.projects (project_name) values ('Juice Shop');
 
 insert into public.project_grants (project_id, user_id, role) values (1, 'f76629c5-a070-4bbc-9918-64beaea48848', 'owner');
+
+insert into public.configurations (project_id, name, description, config_type) values (1, 'All endpoints', 'Fuzz all known endpoints', 'all');
+insert into public.configurations (project_id, name, description, config_type, endpoints) values (1, 'Include', 'Fuzz a subset of endpoints', 'include', ARRAY [1, 2]);
+insert into public.configurations (project_id, name, description, config_type, endpoints) values (1, 'Exclude', 'Fuzz all endpoints except exluded', 'exclude', ARRAY [1, 2]);

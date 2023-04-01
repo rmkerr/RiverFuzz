@@ -214,3 +214,44 @@ create policy
         and user_id = auth.uid()
     )
   );
+
+/*
+ -------------------------------------------------------
+ Configurations.
+
+ Stores saved sets of endpoints to fuzz.
+
+ RLS policies:
+ Configs are visible and editable by those with access
+ to the project.
+ -------------------------------------------------------
+ */
+
+-- CREATE TYPE config_type AS ENUM ('all', 'inclusive', 'exclusive');
+
+CREATE TABLE
+configurations (
+  id bigint primary key generated always as identity,
+  project_id bigint references projects ON DELETE CASCADE,
+  name TEXT,
+  description TEXT,
+  config_type TEXT,
+  endpoints bigint[],
+  UNIQUE (project_id, name) -- enforce unique names per project
+);
+
+alter table
+  public.configurations enable row level security;
+
+create policy
+  "public.configurations all" on public.configurations for ALL using (
+    exists(
+      select
+        1
+      from
+        public.project_grants
+      where
+        project_id = configurations.project_id
+        and user_id = auth.uid()
+    )
+  );

@@ -33,8 +33,12 @@ namespace CaptureParse.Loaders
 
         public async Task<KnownEndpoint> LoadSingleEndpointById(int id)
         {
-            KnownEndpointEntity model = await DbHelper.GetEndpointById(id);
+            KnownEndpointEntity endpoint = await DbHelper.GetEndpointById(id);
+            return ModelToEndpoint(endpoint);
+        }
 
+        private KnownEndpoint ModelToEndpoint(KnownEndpointEntity model)
+        {
             HttpMethod method = new HttpMethod(model.method);
             Uri url = new Uri(Host.GetComponents(UriComponents.SchemeAndServer, UriFormat.UriEscaped)
                               + model.url);
@@ -63,7 +67,45 @@ namespace CaptureParse.Loaders
                 request.Headers.Add(key, headers[key]);
             }
 
-            return new KnownEndpoint(request, null, id);
+            return new KnownEndpoint(request, null, model.id);
         }
+
+        public async Task<List<KnownEndpoint>> LoadWithConfiguration(string configName)
+        {
+            ConfigurationEntity config = await DbHelper.GetConfigurationByName(configName);
+
+            if (config.config_type == ConfigIncludeTypes.TYPE_ALL)
+            {
+                List<KnownEndpointEntity> endpointEntities = await DbHelper.GetAllEndpoints();
+                List<KnownEndpoint> endpoints = new List<KnownEndpoint>();
+                foreach (KnownEndpointEntity endpoint in endpointEntities)
+                {
+                    endpoints.Add(ModelToEndpoint(endpoint));
+                }
+                return endpoints;
+            }
+            else if (config.config_type == ConfigIncludeTypes.TYPE_INCLUDE)
+            {
+                return await LoadEndpointsById(config.endpoints);
+            }
+            else if (config.config_type == ConfigIncludeTypes.TYPE_EXCLUDE)
+            {
+                List<KnownEndpointEntity> endpointEntities = await DbHelper.GetAllEndpoints();
+                List<KnownEndpoint> endpoints = new List<KnownEndpoint>();
+                foreach (KnownEndpointEntity endpoint in endpointEntities)
+                {
+                    if (!config.endpoints.Contains(endpoint.id ?? -1))
+                    {
+                        endpoints.Add(ModelToEndpoint(endpoint));
+                    }
+                }
+                return endpoints;
+            }
+            else
+            {
+                throw new Exception("Invalid configuration type");
+            }
+        }
+            
     }
 }

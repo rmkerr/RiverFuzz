@@ -213,4 +213,53 @@ public class SupabaseClient
         var result = await _supabaseClient.From<BehaviorStageEntity>().Insert(behaviorStage, _insertOptions);
         return result.Models.First().id ?? throw new Exception("Could not get ID of inserted behavior stage");
     }
+
+    /*
+     * Configurations
+     */
+
+    public async Task<List<ConfigurationEntity>> GetAllConfigurations()
+    {
+        var result = await _supabaseClient.From<ConfigurationEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<ConfigurationEntity>> GetConfigurationsByProjectId(int projectId)
+    {
+        var result = await _supabaseClient
+            .From<ConfigurationEntity>()
+            .Select("*")
+            .Where(x => x.project_id == projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<ConfigurationEntity> GetConfigurationById(int id)
+    {
+        var result = await _supabaseClient
+            .From<ConfigurationEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models.FirstOrDefault() ?? throw new Exception("Could not get configuration by ID");
+    }
+
+    public async Task<ConfigurationEntity> GetConfigurationByName(string name)
+    {
+        var result = await _supabaseClient
+            .From<ConfigurationEntity>()
+            .Select("*")
+            .Where(x => x.name == name)
+            .Where(x => x.project_id == _projectId)
+            .Get();
+        return result.Models.FirstOrDefault() ?? throw new Exception($"Could not find configuration with name \"{name}\"");
+    }
+
+    public async Task<int> AddConfiguration(ConfigurationEntity configuration)
+    {
+        configuration.project_id = _projectId;
+        var result = await _supabaseClient.From<ConfigurationEntity>().Insert(configuration, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted configuration");
+    }
 }
