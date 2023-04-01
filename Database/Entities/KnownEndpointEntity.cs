@@ -13,8 +13,8 @@ namespace Database.Entities
     {
         [PrimaryKey("id", false)]
         public int? id { get; set; }
-        public string url { get; set; }
-        public string method { get; set; }
+        public string? url { get; set; }
+        public string? method { get; set; }
         public string? headers { get; set; }
         public string? content { get; set; }
         public string? friendly_name { get; set; }
