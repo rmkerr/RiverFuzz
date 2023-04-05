@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { createBrowserSupabaseClient } from '@supabase/auth-helpers-nextjs'
 import { SessionContextProvider, Session } from '@supabase/auth-helpers-react'
 import { AppProps } from 'next/app'
+import Head from 'next/head';
+import { MantineProvider } from '@mantine/core';
+import { HeaderSimple } from '@/components/SimpleHeader';
 
 function MyApp({
   Component,
@@ -12,9 +15,24 @@ function MyApp({
   const [supabase] = useState(() => createBrowserSupabaseClient())
 
   return (
-    <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
-      <Component {...pageProps} />
-    </SessionContextProvider>
+    <>
+      <Head>
+        <title>continuity</title>
+        <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />
+      </Head>
+      <MantineProvider
+        withGlobalStyles
+        withNormalizeCSS
+        theme={{
+          colorScheme: 'light',
+        }}
+      >
+        <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
+          <HeaderSimple links={[{ link: '/', label: 'Home' }]} />
+          <Component {...pageProps} />
+        </SessionContextProvider>
+      </MantineProvider>
+    </>
   )
 }
 export default MyApp

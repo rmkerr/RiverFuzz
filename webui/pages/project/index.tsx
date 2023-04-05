@@ -1,0 +1,36 @@
+import { useUser, useSupabaseClient } from '@supabase/auth-helpers-react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
+import Link from 'next/link'
+
+export default function AllProjects() {
+    const supabaseClient = useSupabaseClient()
+    const user = useUser()
+    const [data, setData] = useState()
+
+    const router = useRouter()
+  
+    useEffect(() => {
+      async function loadData() {
+        if(!router.isReady) return;
+
+        const { pid } = router.query
+        const { data } = await supabaseClient.from('projects').select('*')
+        setData(data)
+      }
+      // Only run query once user is logged in.
+      if (user) loadData()
+    }, [user, router.isReady])
+  
+    if (!user)
+      return (
+        <Link href="/">Log in</Link>
+      )
+  
+    return (
+      <>
+        <p>All Projects</p>
+        <pre>{JSON.stringify(data, null, 2)}</pre>
+      </>
+    )
+}
