@@ -5,6 +5,7 @@ import { AppProps } from 'next/app'
 import Head from 'next/head';
 import { MantineProvider } from '@mantine/core';
 import { HeaderSimple } from '@/components/SimpleHeader';
+import { Container } from '@mantine/core';
 
 function MyApp({
   Component,
@@ -28,8 +29,11 @@ function MyApp({
         }}
       >
         <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
-          <HeaderSimple links={[{ link: '/', label: 'Home' }]} />
-          <Component {...pageProps} />
+          <HeaderSimple links={[{ link: '/', label: 'Home' },
+                                { link: '/project', label: 'Projects' }]} />
+          <Container>
+            <Component {...pageProps} />
+          </Container>
         </SessionContextProvider>
       </MantineProvider>
     </>

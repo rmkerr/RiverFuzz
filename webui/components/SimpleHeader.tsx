@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { createStyles, Header, Container, Group, Burger, rem } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
+import {useRouter} from 'next/router';
 
 const useStyles = createStyles((theme) => ({
   header: {
@@ -52,19 +52,15 @@ interface HeaderSimpleProps {
 
 export function HeaderSimple({ links }: HeaderSimpleProps) {
   const [opened, { toggle }] = useDisclosure(false);
-  const [active, setActive] = useState(links[0].link);
   const { classes, cx } = useStyles();
-  const supabaseClient = useSupabaseClient()
+  const supabaseClient = useSupabaseClient();
+  const router = useRouter();
 
   const items = links.map((link) => (
     <a
       key={link.label}
       href={link.link}
-      className={cx(classes.link, { [classes.linkActive]: active === link.link })}
-      onClick={(event) => {
-        event.preventDefault();
-        setActive(link.link);
-      }}
+      className={cx(classes.link, { [classes.linkActive]: router.asPath === link.link })}
     >
       {link.label}
     </a>
