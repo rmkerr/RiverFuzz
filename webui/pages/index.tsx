@@ -1,17 +1,35 @@
-import styles from '@/styles/Home.module.css'
+import { useUser, useSupabaseClient } from '@supabase/auth-helpers-react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
-import { useSession, useSupabaseClient } from '@supabase/auth-helpers-react'
-import { useMantineTheme, MantineTheme } from '@mantine/core';
+import { useMantineTheme, MantineTheme, Title, Container } from '@mantine/core';
+import { Database } from '@/utilities/database.types'
+import styles from '@/styles/Home.module.css'
+import ProjectGrid from '@/components/ProjectGrid'
 
-const Home = () => {
-  const session = useSession()
-  const supabase = useSupabaseClient()
-  const theme = useMantineTheme()
+export default function AllProjects() {
+    const user = useUser()
+    const [data, setData] = useState<Database["public"]["Tables"]["projects"]["Row"][] | null>(null)
+    const supabase = useSupabaseClient<Database>()
+    const theme = useMantineTheme()
 
-  return (
-    <div className={styles.container}>
-      {!session ? (
+    const router = useRouter()
+  
+    useEffect(() => {
+      async function loadData() {
+        if(!router.isReady) return;
+
+        const { pid } = router.query
+        const { data } = await supabase.from('projects').select('*')
+        setData(data)
+      }
+      // Only run query once user is logged in.
+      if (user) loadData()
+    }, [user, router.isReady])
+  
+    if (!user)
+      return (
         <div className={styles.auth}>
           <Auth supabaseClient={supabase} appearance={{
             theme: ThemeSupa,
@@ -25,11 +43,14 @@ const Home = () => {
             },
           }} theme="light" providers={[]}/>
         </div>
-      ) : (
-        <p>Account page will go here.</p>
-      )}
-    </div>
-  )
+      )
+  
+    return (
+      <>
+        <Title>All Projects</Title>
+        <Container fluid py="xl">
+        <ProjectGrid project={data}></ProjectGrid>
+        </Container>
+      </>
+    )
 }
-
-export default Home

@@ -67,7 +67,7 @@ export function HeaderSimple({ links }: HeaderSimpleProps) {
   ));
 
   return (
-    <Header height={60} mb={120}>
+    <Header height={60} mb={50}>
       <Container className={classes.header}>
         <h2>continuity</h2>
         <Group spacing={5} className={classes.links}>
