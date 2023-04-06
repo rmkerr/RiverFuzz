@@ -12,6 +12,7 @@ import {
 } from '@mantine/core';
 import { keys } from '@mantine/utils';
 import { Database } from '@/utilities/database.types'
+import Link from 'next/link';
 
 const useStyles = createStyles((theme) => ({
   th: {
@@ -115,7 +116,7 @@ export function RunsTable({ data }: TableSortProps) {
 
   const rows = sortedData.map((row) => (
     <tr key={row.name}>
-      <td>{row.name}</td>
+      <td><Link href={"/run/" + row.id}>{row.name}</Link> </td>
       <td>{row.start_time}</td>
       <td>{row.end_time}</td>
     </tr>
