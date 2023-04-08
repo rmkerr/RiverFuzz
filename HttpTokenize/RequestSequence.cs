@@ -152,7 +152,7 @@ namespace HttpTokenize
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine($"WARNING: Non-Timeout Exception {ex.Message}");
-                    Console.ForegroundColor = ConsoleColor.White;
+                    Console.ResetColor();
 
                     Response response = new Response(System.Net.HttpStatusCode.RequestTimeout, ex.Message);
                     Responses.Add(response);
