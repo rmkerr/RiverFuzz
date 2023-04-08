@@ -15,6 +15,8 @@ export default function SingleProject() {
     const supabaseClient = useSupabaseClient<Database>()
     const user = useUser()
     const [behaviorData, setBehaviorData] = useState<BehaviorWithStages | null>(null)
+    const [runData, setRunData] = useState<Database["public"]["Tables"]["runs"]["Row"][] | null>(null)
+    const [projectData, setProjectData] = useState<Database["public"]["Tables"]["projects"]["Row"][] | null>(null)
 
     const router = useRouter()
   
@@ -25,6 +27,18 @@ export default function SingleProject() {
         const { runid } = router.query
         const { data } = await supabaseClient.from("behaviors").select('*, behavior_stages(*)').eq("run_id", runid)
         setBehaviorData(data)
+      }
+      // Only run query once user is logged in.
+      if (user) loadData()
+    }, [user, router.isReady])
+
+    useEffect(() => {
+      async function loadData() {
+        if(!router.isReady) return;
+
+        const { runid } = router.query
+        const { data } = await supabaseClient.from('runs').select('*').eq('id', runid)
+        setRunData(data)
       }
       // Only run query once user is logged in.
       if (user) loadData()
@@ -41,9 +55,9 @@ export default function SingleProject() {
         <Anchor href="/" key="home">
           Projects
         </Anchor>
-        {/* <Anchor href="#" key="project">
-          {behaviorData?.[0].run_id}
-        </Anchor> */}
+        <Anchor href={"#"} key="run">
+          {runData ? runData[0].name : "Loading..."}
+        </Anchor>
         </Breadcrumbs>
         <Container fluid py="xl">
         <Title order={2} py="xs">Behaviors</Title>
