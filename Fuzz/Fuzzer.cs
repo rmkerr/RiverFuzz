@@ -51,7 +51,7 @@ namespace Fuzz
             // Generators take a sequence and modify it.
             List<IGenerator> generators = new List<IGenerator>();
             generators.Add(new BestKnownMatchGenerator());
-            generators.Add(new RemoveTokenGenerator(5));
+            generators.Add(new RemoveTokenGenerator(15));
 
             List<string> dictionary = new List<string>(File.ReadAllLines("Resources/blns.txt"));
             //List<string> dictionary = await databaseHelper.GetAllDictionaryEntries();
