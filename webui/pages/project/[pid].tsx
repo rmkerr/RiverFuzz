@@ -74,7 +74,7 @@ export default function SingleProject() {
         </Container>
         <Container fluid py="xl">
         <Title order={2} py="xs">Endpoints</Title>
-        { endpointData ? <EndpointsTable data={endpointData}></EndpointsTable> : <p>No runs found.</p> }
+        { endpointData ? <EndpointsTable data={endpointData}></EndpointsTable> : <p>No behaviors found.</p> }
         </Container>
       </>
     )

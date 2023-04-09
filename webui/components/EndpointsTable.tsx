@@ -100,7 +100,7 @@ export function EndpointsTable({ data }: TableSortProps) {
             rows
           ) : (
             <tr>
-              <td colSpan={3}>
+              <td colSpan={4}>
                 <Text weight={500} align="center">
                   Nothing found
                 </Text>

@@ -6,17 +6,17 @@ import Link from 'next/link'
 import { Container, Title } from '@mantine/core'
 import { RunsTable } from '@/components/RunsTable'
 import { Breadcrumbs, Anchor } from '@mantine/core';
+import { ResultsTable } from '@/components/ResultsTable'
 
 type Behavior = Database["public"]["Tables"]["behaviors"]["Row"];
 type BehaviorStage = Database["public"]["Tables"]["behavior_stages"]["Row"];
-type BehaviorWithStages = Behavior & { behavior_stages: BehaviorStage[] };
+type Endpoint = Database["public"]["Tables"]["endpoints"]["Row"];
+type BehaviorWithStages = Behavior & { behavior_stages: BehaviorStage[], endpoints: Endpoint[] };
 
 export default function SingleProject() {
     const supabaseClient = useSupabaseClient<Database>()
     const user = useUser()
-    const [behaviorData, setBehaviorData] = useState<BehaviorWithStages | null>(null)
-    const [runData, setRunData] = useState<Database["public"]["Tables"]["runs"]["Row"][] | null>(null)
-    const [projectData, setProjectData] = useState<Database["public"]["Tables"]["projects"]["Row"][] | null>(null)
+    const [behaviorData, setBehaviorData] = useState<BehaviorWithStages[] | null>(null)
 
     const router = useRouter()
   
@@ -25,20 +25,8 @@ export default function SingleProject() {
         if(!router.isReady) return;
 
         const { runid } = router.query
-        const { data } = await supabaseClient.from("behaviors").select('*, behavior_stages(*)').eq("run_id", runid)
+        const { data } = await supabaseClient.from("behaviors").select('*, behavior_stages(*), endpoints(*)').eq("run_id", runid)
         setBehaviorData(data)
-      }
-      // Only run query once user is logged in.
-      if (user) loadData()
-    }, [user, router.isReady])
-
-    useEffect(() => {
-      async function loadData() {
-        if(!router.isReady) return;
-
-        const { runid } = router.query
-        const { data } = await supabaseClient.from('runs').select('*').eq('id', runid)
-        setRunData(data)
       }
       // Only run query once user is logged in.
       if (user) loadData()
@@ -55,13 +43,10 @@ export default function SingleProject() {
         <Anchor href="/" key="home">
           Projects
         </Anchor>
-        <Anchor href={"#"} key="run">
-          {runData ? runData[0].name : "Loading..."}
-        </Anchor>
         </Breadcrumbs>
         <Container fluid py="xl">
         <Title order={2} py="xs">Behaviors</Title>
-        { behaviorData ? <pre>{JSON.stringify(behaviorData, null, 2)}</pre> : <p>No behaviors found.</p> }
+        { behaviorData ? <ResultsTable data={behaviorData}></ResultsTable> : <p>No behaviors found.</p> }
         </Container>
       </>
     )
