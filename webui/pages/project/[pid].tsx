@@ -65,7 +65,7 @@ export default function SingleProject() {
           Projects
         </Anchor>
         <Anchor href="#" key="project">
-          {projectData?.[0].project_name}
+          Project Summary
         </Anchor>
         </Breadcrumbs>
         <Container fluid py="xl">

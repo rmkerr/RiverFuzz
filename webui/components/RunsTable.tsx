@@ -66,6 +66,8 @@ function sortData(
 }
 
 export function RunsTable({ data }: TableSortProps) {
+
+  data = sortData(data);
   const rows = data.map((row) => (
     <tr key={row.name}>
       <td><Link href={"/run/" + row.id}>{row.name}</Link> </td>

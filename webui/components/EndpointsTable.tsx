@@ -70,7 +70,7 @@ export function EndpointsTable({ data }: TableSortProps) {
   const rows = data.map((row) => (
     <tr key={row.id}>
       <td>{row.method}</td>
-      <td><Link href={"/behavior/" + row.id}>{row.url}</Link> </td>
+      <td>{row.url}</td>
       <td>{row.friendly_name}</td>
       <td>{row.id}</td>
     </tr>

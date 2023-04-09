@@ -32,7 +32,7 @@ export default function SingleBehavior() {
       if (user) loadData()
     }, [user, router.isReady])
   
-    if (!user)
+    if (!user || !behaviorData || behaviorData.length == 0)
       return (
         <Link href="/">Log in</Link>
       )
@@ -43,9 +43,15 @@ export default function SingleBehavior() {
         <Anchor href="/" key="home">
             Projects
         </Anchor>
+        <Anchor href={"/project/" + behaviorData[0].project_id} key="project">
+            Project Summary
+        </Anchor>
+        <Anchor href={"/run/" + behaviorData[0].run_id} key="run">
+            Run
+        </Anchor>
         </Breadcrumbs>
         <Container fluid py="xl">
-        <Title order={2} py="xs">Behaviors</Title>
+        <Title order={2} py="xs">Behavior Summary</Title>
         { behaviorData ? <Code block>{JSON.stringify(behaviorData, null, 2)}</Code> : <p>No details found.</p> }
         </Container>
       </>

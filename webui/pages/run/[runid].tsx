@@ -32,7 +32,7 @@ export default function SingleRun() {
       if (user) loadData()
     }, [user, router.isReady])
   
-    if (!user)
+    if (!user || !behaviorData || behaviorData.length == 0)
       return (
         <Link href="/">Log in</Link>
       )
@@ -42,6 +42,9 @@ export default function SingleRun() {
         <Breadcrumbs>
         <Anchor href="/" key="home">
           Projects
+        </Anchor>
+        <Anchor href={"/project/" + behaviorData[0].project_id} key="project">
+            Project Summary
         </Anchor>
         </Breadcrumbs>
         <Container fluid py="xl">
