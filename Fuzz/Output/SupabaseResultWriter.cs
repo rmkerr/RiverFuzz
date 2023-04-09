@@ -4,6 +4,7 @@ using Population;
 using SupabaseConnector;
 using Database.Entities;
 using System.Threading.Tasks;
+using System.Text;
 
 namespace Fuzz.Output
 {
@@ -44,10 +45,34 @@ namespace Fuzz.Output
                     entity.stage_index = i;
                     entity.request_method = stage.Request.Method.ToString();
                     entity.request_url = stage.Request.Url.GetComponents(UriComponents.PathAndQuery, UriFormat.UriEscaped);
-                    entity.request_headers = string.Join(Environment.NewLine, stage.Request.Headers);
+
+                    StringBuilder sb = new StringBuilder();
+                    foreach (var header in stage.Request.Headers)
+                    {
+                        foreach (var value in header.Value)
+                        {
+                            sb.Append(header.Key);
+                            sb.Append(": ");
+                            sb.Append(value);
+                            sb.Append(Environment.NewLine);
+                        }
+                    }
+                    entity.request_headers = sb.ToString();
                     entity.request_body = stage.Request.Content;
                     entity.response_status_code = sequence.GetResponses()[i].Status.ToString();
-                    entity.response_headers = string.Join(Environment.NewLine, sequence.GetResponses()[i].Headers);;
+
+                    sb.Clear();
+                    foreach (var header in sequence.GetResponses()[i].Headers)
+                    {
+                        foreach (var value in header.Value)
+                        {
+                            sb.Append(header.Key);
+                            sb.Append(": ");
+                            sb.Append(value);
+                            sb.Append(Environment.NewLine);
+                        }
+                    }
+                    entity.response_headers = sb.ToString();
                     entity.response_body = sequence.GetResponses()[i].Content;
                     await _client.AddBehaviorStage(entity);
                 }

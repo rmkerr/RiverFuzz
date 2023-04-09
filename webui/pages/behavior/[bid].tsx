@@ -5,7 +5,7 @@ import { Database } from '@/utilities/database.types'
 import Link from 'next/link'
 import { Container, Title } from '@mantine/core'
 import { RunsTable } from '@/components/RunsTable'
-import { Breadcrumbs, Anchor } from '@mantine/core';
+import { Breadcrumbs, Anchor, Code } from '@mantine/core';
 import { ResultsTable } from '@/components/ResultsTable'
 
 type Behavior = Database["public"]["Tables"]["behaviors"]["Row"];
@@ -46,7 +46,7 @@ export default function SingleBehavior() {
         </Breadcrumbs>
         <Container fluid py="xl">
         <Title order={2} py="xs">Behaviors</Title>
-        { behaviorData ? JSON.stringify(behaviorData) : <p>No details found.</p> }
+        { behaviorData ? <Code block>{JSON.stringify(behaviorData, null, 2)}</Code> : <p>No details found.</p> }
         </Container>
       </>
     )
