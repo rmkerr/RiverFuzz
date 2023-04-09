@@ -69,11 +69,11 @@ export default function SingleProject() {
         </Anchor>
         </Breadcrumbs>
         <Container fluid py="xl">
-        <Title order={2} py="xs">Runs</Title>
+        <Title order={2} py="xs">Testing Runs</Title>
         { runData ? <RunsTable data={runData}></RunsTable> : <p>No runs found.</p> }
         </Container>
         <Container fluid py="xl">
-        <Title order={2} py="xs">Endpoints</Title>
+        <Title order={2} py="xs">Known API Endpoints</Title>
         { endpointData ? <EndpointsTable data={endpointData}></EndpointsTable> : <p>No behaviors found.</p> }
         </Container>
       </>
