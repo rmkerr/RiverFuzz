@@ -69,7 +69,7 @@ export function ResultsTable({ data, title }: TableSortProps) {
 
   return (
     <ScrollArea>
-      <Title order={2} py="xs">{title}</Title>
+      <Title order={4} py="xs">{title}</Title>
       <Table horizontalSpacing="md" verticalSpacing="xs" miw={700} sx={{ tableLayout: 'fixed' }}>
         <thead>
           <tr>

@@ -61,6 +61,7 @@ export default function SingleRun() {
         </Anchor>
       </Breadcrumbs>
       <Container fluid py="xl">
+        <Title order={2} py="xs">Run Summary</Title>
         {resultsTables}
       </Container>
     </>
