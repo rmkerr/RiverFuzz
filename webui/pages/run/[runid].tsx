@@ -47,7 +47,7 @@ export default function SingleRun() {
   var resultsTables = endpointData.map((endpoint) => {
     var endpointBehaviors = behaviorData.filter((behavior) => behavior.endpoint_id == endpoint.id)
     if (endpointBehaviors.length == 0) return null
-    return <ResultsTable data={endpointBehaviors} title={endpoint.method + " " + endpoint.url}></ResultsTable>
+    return <ResultsTable data={endpointBehaviors} title={endpoint.method + " " + endpoint.url} key={endpoint.id}></ResultsTable>
   });
 
   return (
