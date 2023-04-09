@@ -62,7 +62,7 @@ function Th({ children }: ThProps) {
 export function ResultsTable({ data }: TableSortProps) {
 
   const rows = data.map((row) => {
-    var finalStage = row.behavior_stages[row.stage_count - 1];
+    var finalStage = row.behavior_stages[(row.stage_count ?? 1) - 1];
     return (
     <tr key={row.id}>
       <td>{finalStage.response_status_code}</td>

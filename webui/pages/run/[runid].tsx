@@ -13,7 +13,7 @@ type BehaviorStage = Database["public"]["Tables"]["behavior_stages"]["Row"];
 type Endpoint = Database["public"]["Tables"]["endpoints"]["Row"];
 type BehaviorWithStages = Behavior & { behavior_stages: BehaviorStage[], endpoints: Endpoint[] };
 
-export default function SingleProject() {
+export default function SingleRun() {
     const supabaseClient = useSupabaseClient<Database>()
     const user = useUser()
     const [behaviorData, setBehaviorData] = useState<BehaviorWithStages[] | null>(null)
