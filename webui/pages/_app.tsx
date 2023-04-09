@@ -30,7 +30,7 @@ function MyApp({
       >
         <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
           <HeaderSimple links={[{ link: '/', label: 'Projects' },
-                                { link: '/user', label: 'Account' }]} />
+          { link: '/user', label: 'Account' }]} />
           <Container>
             <Component {...pageProps} />
           </Container>

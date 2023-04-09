@@ -9,6 +9,7 @@ import {
 } from '@mantine/core';
 import { Database } from '@/utilities/database.types'
 import Link from 'next/link';
+import { BehaviorFullJoin } from '@/utilities/friendly.types';
 
 const useStyles = createStyles((theme) => ({
   th: {
@@ -31,15 +32,8 @@ const useStyles = createStyles((theme) => ({
   },
 }));
 
-type Behavior = Database["public"]["Tables"]["behaviors"]["Row"];
-type BehaviorStage = Database["public"]["Tables"]["behavior_stages"]["Row"];
-type Endpoint = Database["public"]["Tables"]["endpoints"]["Row"];
-type BehaviorWithStages = Behavior & { behavior_stages: BehaviorStage[], endpoints: Endpoint[] };
-
-type RowData = BehaviorWithStages;
-
 interface TableSortProps {
-  data: RowData[];
+  data: BehaviorFullJoin[];
 }
 
 interface ThProps {
