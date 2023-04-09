@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   createStyles,
   Table,
@@ -6,8 +5,8 @@ import {
   Group,
   Text,
   rem,
+  Title,
 } from '@mantine/core';
-import { Database } from '@/utilities/database.types'
 import Link from 'next/link';
 import { BehaviorFullJoin } from '@/utilities/friendly.types';
 
@@ -34,6 +33,7 @@ const useStyles = createStyles((theme) => ({
 
 interface TableSortProps {
   data: BehaviorFullJoin[];
+  title : string;
 }
 
 interface ThProps {
@@ -44,30 +44,32 @@ function Th({ children }: ThProps) {
   const { classes } = useStyles();
   return (
     <th className={classes.th}>
-        <Group position="apart">
-          <Text fw={500} fz="sm">
-            {children}
-          </Text>
-        </Group>
+      <Group position="apart">
+        <Text fw={500} fz="sm">
+          {children}
+        </Text>
+      </Group>
     </th>
   );
 }
 
-export function ResultsTable({ data }: TableSortProps) {
+export function ResultsTable({ data, title }: TableSortProps) {
 
   const rows = data.map((row) => {
     var finalStage = row.behavior_stages[(row.stage_count ?? 1) - 1];
     return (
-    <tr key={row.id}>
-      <td>{finalStage.response_status_code}</td>
-      <td>{finalStage.request_method}</td>
-      <td>{finalStage.request_url}</td>
-      <td><Link href={"/behavior/" + row.id}>Details</Link> </td>
-    </tr>
-  )});
+      <tr key={row.id}>
+        <td>{finalStage.response_status_code}</td>
+        <td>{finalStage.request_method}</td>
+        <td>{finalStage.request_url}</td>
+        <td><Link href={"/behavior/" + row.id}>Details</Link> </td>
+      </tr>
+    )
+  });
 
   return (
     <ScrollArea>
+      <Title order={2} py="xs">{title}</Title>
       <Table horizontalSpacing="md" verticalSpacing="xs" miw={700} sx={{ tableLayout: 'fixed' }}>
         <thead>
           <tr>

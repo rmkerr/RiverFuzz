@@ -6,13 +6,14 @@ import Link from 'next/link'
 import { Container, Title } from '@mantine/core'
 import { Breadcrumbs, Anchor } from '@mantine/core';
 import { ResultsTable } from '@/components/ResultsTable'
-import { BehaviorFullJoin } from '@/utilities/friendly.types'
+import { BehaviorFullJoin, Endpoint } from '@/utilities/friendly.types'
 
 export default function SingleRun() {
+  const [behaviorData, setBehaviorData] = useState<BehaviorFullJoin[] | null>(null)
+  const [endpointData, setEndpointData] = useState<Endpoint[] | null>(null)
+
   const supabaseClient = useSupabaseClient<Database>()
   const user = useUser()
-  const [behaviorData, setBehaviorData] = useState<BehaviorFullJoin[] | null>(null)
-
   const router = useRouter()
 
   useEffect(() => {
@@ -27,10 +28,27 @@ export default function SingleRun() {
     if (user) loadData()
   }, [user, router.isReady])
 
-  if (!user || !behaviorData || behaviorData.length == 0)
+  useEffect(() => {
+    async function loadData() {
+      if (behaviorData == null || behaviorData.length == 0) return;
+
+      const { data } = await supabaseClient.from("endpoints").select("*").eq("project_id", behaviorData[0].project_id)
+      setEndpointData(data as Endpoint[])
+    }
+    // Only run query once user is logged in.
+    if (user) loadData()
+  }, [user, behaviorData])
+
+  if (!user || !behaviorData || behaviorData.length == 0 || !endpointData || endpointData.length == 0)
     return (
       <Link href="/">Log in</Link>
     )
+
+  var resultsTables = endpointData.map((endpoint) => {
+    var endpointBehaviors = behaviorData.filter((behavior) => behavior.endpoint_id == endpoint.id)
+    if (endpointBehaviors.length == 0) return null
+    return <ResultsTable data={endpointBehaviors} title={endpoint.method + " " + endpoint.url}></ResultsTable>
+  });
 
   return (
     <>
@@ -43,8 +61,7 @@ export default function SingleRun() {
         </Anchor>
       </Breadcrumbs>
       <Container fluid py="xl">
-        <Title order={2} py="xs">Behaviors</Title>
-        {behaviorData ? <ResultsTable data={behaviorData}></ResultsTable> : <p>No behaviors found.</p>}
+        {resultsTables}
       </Container>
     </>
   )
