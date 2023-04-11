@@ -1,7 +1,8 @@
 import { createStyles, Header, Container, Group, Burger, rem } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useSupabaseClient } from '@supabase/auth-helpers-react'
-import {useRouter} from 'next/router';
+import { useRouter } from 'next/router';
+import { useUser } from '@supabase/auth-helpers-react'
 
 const useStyles = createStyles((theme) => ({
   header: {
@@ -48,13 +49,15 @@ const useStyles = createStyles((theme) => ({
 
 interface HeaderSimpleProps {
   links: { link: string; label: string }[];
+  showLogout?: boolean;
 }
 
-export function HeaderSimple({ links }: HeaderSimpleProps) {
+export function HeaderSimple({ links, showLogout }: HeaderSimpleProps) {
   const [opened, { toggle }] = useDisclosure(false);
   const { classes, cx } = useStyles();
   const supabaseClient = useSupabaseClient();
   const router = useRouter();
+  const user = useUser();
 
   const items = links.map((link) => (
     <a
@@ -72,17 +75,18 @@ export function HeaderSimple({ links }: HeaderSimpleProps) {
         <h2>continuity</h2>
         <Group spacing={5} className={classes.links}>
           {items}
-          <a
+          {!user ? null : <a
             key="logout"
             href="#"
             className={cx(classes.link)}
             onClick={(event) => {
-                event.preventDefault();
-                supabaseClient.auth.signOut();
+              event.preventDefault();
+              supabaseClient.auth.signOut();
             }}
-            >
+          >
             Logout
-            </a>
+          </a>
+          }
         </Group>
 
         <Burger opened={opened} onClick={toggle} className={classes.burger} size="sm" />
