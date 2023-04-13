@@ -9,6 +9,7 @@ import {
 } from '@mantine/core';
 import Link from 'next/link';
 import { BehaviorFullJoin } from '@/utilities/friendly.types';
+import RequestMethod from './RequestMethod';
 
 const useStyles = createStyles((theme) => ({
   th: {
@@ -60,7 +61,7 @@ export function ResultsTable({ data, title }: TableSortProps) {
     return (
       <tr key={row.id}>
         <td>{finalStage.response_status_code}</td>
-        <td>{finalStage.request_method}</td>
+        <td><RequestMethod type={finalStage.request_method ?? ""}></RequestMethod></td>
         <td>{finalStage.request_url}</td>
         <td><Link href={"/behavior/" + row.id}>Details</Link> </td>
       </tr>

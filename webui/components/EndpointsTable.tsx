@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   createStyles,
   Table,
@@ -8,7 +7,7 @@ import {
   rem,
 } from '@mantine/core';
 import { Database } from '@/utilities/database.types'
-import Link from 'next/link';
+import RequestMethod from './RequestMethod';
 
 const useStyles = createStyles((theme) => ({
   th: {
@@ -69,7 +68,7 @@ export function EndpointsTable({ data }: TableSortProps) {
 
   const rows = data.map((row) => (
     <tr key={row.id}>
-      <td>{row.method}</td>
+      <td><RequestMethod type={row.method}></RequestMethod></td>
       <td>{row.url}</td>
       <td>{row.friendly_name}</td>
       <td>{row.id}</td>
