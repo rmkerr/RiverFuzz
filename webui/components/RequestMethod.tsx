@@ -1,8 +1,3 @@
-// A react component that uses mantine badges to display different colored pills
-// A GET request should be a blue pill, a POST request should be a green pill
-//, a PUT request should be a yellow pill, a DELETE request should be a red pill,
-// and any other request type should be a gray pill
-
 import { Badge } from '@mantine/core';
 
 interface RequestTypeProps {
