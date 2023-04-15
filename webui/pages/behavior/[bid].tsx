@@ -41,7 +41,7 @@ export default function SingleBehavior() {
   var sortedStages = behaviorData[0].behavior_stages.sort((a, b) => (a.stage_index ?? 0) - (b.stage_index ?? 0))
 
   var summary = sortedStages.map((stage) => 
-    <List.Item>
+    <List.Item key={stage.behavior_id + " " + stage.stage_index}>
       <RequestMethod type={stage.request_method ?? ""}></RequestMethod> <Code>{stage.request_url}</Code>
     </List.Item>
   );
