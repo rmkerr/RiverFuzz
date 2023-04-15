@@ -8,7 +8,7 @@ import {
   Title,
 } from '@mantine/core';
 import Link from 'next/link';
-import { BehaviorFullJoin } from '@/utilities/friendly.types';
+import { BehaviorFullJoin, BehaviorStage } from '@/utilities/friendly.types';
 import RequestMethod from './RequestMethod';
 
 const useStyles = createStyles((theme) => ({
@@ -57,7 +57,8 @@ function Th({ children }: ThProps) {
 export function ResultsTable({ data, title }: TableSortProps) {
 
   const rows = data.map((row) => {
-    var finalStage = row.behavior_stages[(row.stage_count ?? 1) - 1];
+    var finalStage: BehaviorStage = row.behavior_stages.find(
+      (stage) => stage.stage_index == row.behavior_stages.length - 1) ?? ({} as BehaviorStage)
     return (
       <tr key={row.id}>
         <td>{finalStage.response_status_code}</td>
