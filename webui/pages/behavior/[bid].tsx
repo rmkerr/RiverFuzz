@@ -5,9 +5,11 @@ import { Database } from '@/utilities/database.types'
 import Link from 'next/link'
 import { Container, Title } from '@mantine/core'
 import { RunsTable } from '@/components/RunsTable'
-import { Breadcrumbs, Anchor, Code } from '@mantine/core';
+import { Breadcrumbs, Anchor, Code, List } from '@mantine/core';
 import { ResultsTable } from '@/components/ResultsTable'
-import { Project, Run, BehaviorFullJoin } from '@/utilities/friendly.types'
+import { Project, Run, BehaviorFullJoin, BehaviorStage } from '@/utilities/friendly.types'
+import { Prism } from "@mantine/prism"
+import RequestMethod from '@/components/RequestMethod'
 
 export default function SingleBehavior() {
   const supabaseClient = useSupabaseClient<Database>()
@@ -33,6 +35,17 @@ export default function SingleBehavior() {
       <Link href="/">Log in</Link>
     )
 
+  var finalStage: BehaviorStage = behaviorData[0].behavior_stages.find(
+    (stage) => stage.stage_index == behaviorData[0].behavior_stages.length - 1) ?? ({} as BehaviorStage)
+
+  var sortedStages = behaviorData[0].behavior_stages.sort((a, b) => (a.stage_index ?? 0) - (b.stage_index ?? 0))
+
+  var summary = sortedStages.map((stage) => 
+    <List.Item>
+      <RequestMethod type={stage.request_method ?? ""}></RequestMethod> <Code>{stage.request_url}</Code>
+    </List.Item>
+  );
+
   return (
     <>
       <Breadcrumbs>
@@ -48,7 +61,19 @@ export default function SingleBehavior() {
       </Breadcrumbs>
       <Container fluid py="xl">
         <Title order={2} py="xs">Behavior Summary</Title>
-        {behaviorData ? <Code block>{JSON.stringify(behaviorData, null, 2)}</Code> : <p>No details found.</p>}
+        <List type="ordered">{summary}</List>
+        <Title order={3} py="xs">Final Request</Title>
+        <Code block>{finalStage.request_method} {finalStage.request_url}</Code> 
+        <br />
+        <Code block>{finalStage.request_headers}</Code>
+        <br />
+        <Prism language='json' withLineNumbers noCopy>{finalStage.request_body ?? ""}</Prism>
+        <Title order={3} py="xs">Final Response</Title>
+        <Code block>{finalStage.response_status_code}</Code> 
+        <br />
+        <Code block>{finalStage.response_headers}</Code>
+        <br />
+        <Prism language='json' withLineNumbers noCopy>{finalStage.response_body ?? ""}</Prism>
       </Container>
     </>
   )
