@@ -4,12 +4,11 @@ import { useRouter } from 'next/router'
 import { Database } from '@/utilities/database.types'
 import Link from 'next/link'
 import { Container, Title } from '@mantine/core'
-import { RunsTable } from '@/components/RunsTable'
 import { Breadcrumbs, Anchor, Code, List } from '@mantine/core';
-import { ResultsTable } from '@/components/ResultsTable'
-import { Project, Run, BehaviorFullJoin, BehaviorStage } from '@/utilities/friendly.types'
+import { BehaviorFullJoin, BehaviorStage } from '@/utilities/friendly.types'
 import { Prism } from "@mantine/prism"
 import RequestMethod from '@/components/RequestMethod'
+import { JsonPrettify } from '@/utilities/helpers'
 
 export default function SingleBehavior() {
   const supabaseClient = useSupabaseClient<Database>()
@@ -75,7 +74,7 @@ export default function SingleBehavior() {
             {finalStage.request_headers ?? ""}
           </Prism.Panel>
           <Prism.Panel noCopy withLineNumbers language='json' value="Body">
-            {finalStage.request_body ?? ""}
+            {JsonPrettify(finalStage.request_body)}
           </Prism.Panel>
         </Prism.Tabs>
         <Title order={3} py="xs">Final Response</Title>
@@ -92,7 +91,7 @@ export default function SingleBehavior() {
             {finalStage.response_headers ?? ""}
           </Prism.Panel>
           <Prism.Panel noCopy withLineNumbers language='json' value="Body">
-            {finalStage.response_body ?? ""}
+            {JsonPrettify(finalStage.response_body)}
           </Prism.Panel>
         </Prism.Tabs>
       </Container>
