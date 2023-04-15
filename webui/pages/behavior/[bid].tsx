@@ -40,7 +40,7 @@ export default function SingleBehavior() {
 
   var sortedStages = behaviorData[0].behavior_stages.sort((a, b) => (a.stage_index ?? 0) - (b.stage_index ?? 0))
 
-  var summary = sortedStages.map((stage) => 
+  var summary = sortedStages.map((stage) =>
     <List.Item key={stage.behavior_id + " " + stage.stage_index}>
       <RequestMethod type={stage.request_method ?? ""}></RequestMethod> <Code>{stage.request_url}</Code>
     </List.Item>
@@ -63,17 +63,38 @@ export default function SingleBehavior() {
         <Title order={2} py="xs">Behavior Summary</Title>
         <List type="ordered">{summary}</List>
         <Title order={3} py="xs">Final Request</Title>
-        <Code block>{finalStage.request_method} {finalStage.request_url}</Code> 
+        <Code block>{finalStage.request_method} {finalStage.request_url}</Code>
         <br />
-        <Code block>{finalStage.request_headers}</Code>
-        <br />
-        <Prism language='json' withLineNumbers noCopy>{finalStage.request_body ?? ""}</Prism>
+        <Prism.Tabs defaultValue="Body">
+          <Prism.TabsList>
+            <Prism.Tab value="Body">Body</Prism.Tab>
+            <Prism.Tab value="Headers">Headers</Prism.Tab>
+          </Prism.TabsList>
+
+          <Prism.Panel noCopy language='markdown' value="Headers">
+            {finalStage.request_headers ?? ""}
+          </Prism.Panel>
+          <Prism.Panel noCopy withLineNumbers language='json' value="Body">
+            {finalStage.request_body ?? ""}
+          </Prism.Panel>
+        </Prism.Tabs>
         <Title order={3} py="xs">Final Response</Title>
-        <Code block>{finalStage.response_status_code}</Code> 
+
+        <Code block>{finalStage.response_status_code}</Code>
         <br />
-        <Code block>{finalStage.response_headers}</Code>
-        <br />
-        <Prism language='json' withLineNumbers noCopy>{finalStage.response_body ?? ""}</Prism>
+        <Prism.Tabs defaultValue="Body">
+          <Prism.TabsList>
+            <Prism.Tab value="Body">Body</Prism.Tab>
+            <Prism.Tab value="Headers">Headers</Prism.Tab>
+          </Prism.TabsList>
+
+          <Prism.Panel noCopy language='markdown' value="Headers">
+            {finalStage.response_headers ?? ""}
+          </Prism.Panel>
+          <Prism.Panel noCopy withLineNumbers language='json' value="Body">
+            {finalStage.response_body ?? ""}
+          </Prism.Panel>
+        </Prism.Tabs>
       </Container>
     </>
   )
