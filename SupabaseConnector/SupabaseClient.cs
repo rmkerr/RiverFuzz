@@ -72,7 +72,6 @@ public class SupabaseClient
             .From<KnownEndpointEntity>()
             .Select("*")
             .Where(x => x.id == id)
-            .Where(x => x.project_id == _projectId)
             .Get();
         return result.Models.First();
     }
@@ -141,7 +140,6 @@ public class SupabaseClient
             .From<FoundBehaviorEntity>()
             .Select("*")
             .Where(x => x.endpoint_id == endpointId)
-            .Where(x => x.project_id == _projectId)
             .Get();
         return result.Models;
     }
@@ -152,7 +150,6 @@ public class SupabaseClient
             .From<FoundBehaviorEntity>()
             .Select("*")
             .Where(x => x.run_id == runId)
-            .Where(x => x.project_id == _projectId)
             .Get();
         return result.Models;
     }
@@ -163,7 +160,6 @@ public class SupabaseClient
             .From<FoundBehaviorEntity>()
             .Select("*")
             .Where(x => x.id == id)
-            .Where(x => x.project_id == _projectId)
             .Get();
         return result.Models.First();
     }
@@ -191,7 +187,6 @@ public class SupabaseClient
             .From<BehaviorStageEntity>()
             .Select("*")
             .Where(x => x.behavior_id == behaviorId)
-            .Where(x => x.project_id == _projectId)
             .Get();
         return result.Models;
     }
@@ -202,7 +197,6 @@ public class SupabaseClient
             .From<BehaviorStageEntity>()
             .Select("*")
             .Where(x => x.id == id)
-            .Where(x => x.project_id == _projectId)
             .Get();
         return result.Models.First();
     }
@@ -261,5 +255,192 @@ public class SupabaseClient
         configuration.project_id = _projectId;
         var result = await _supabaseClient.From<ConfigurationEntity>().Insert(configuration, _insertOptions);
         return result.Models.First().id ?? throw new Exception("Could not get ID of inserted configuration");
+    }
+
+    /*
+     * InputTokens
+     */
+    public async Task<List<InputTokenEntity>> GetAllInputTokens()
+    {
+        var result = await _supabaseClient.From<InputTokenEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<InputTokenEntity>> GetInputTokensByProjectId(int projectId)
+    {
+        var result = await _supabaseClient
+            .From<InputTokenEntity>()
+            .Select("*")
+            .Where(x => x.project_id == projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<InputTokenEntity> GetInputTokenById(int id)
+    {
+        var result = await _supabaseClient
+            .From<InputTokenEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Get();
+        return result.Models.FirstOrDefault() ?? throw new Exception("Could not get input token by ID");
+    }
+
+    public async Task<List<InputTokenEntity>> GetInputTokensByStageId(int stageId)
+    {
+        var result = await _supabaseClient
+            .From<InputTokenEntity>()
+            .Select("*")
+            .Where(x => x.stage_id == stageId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<int> AddInputToken(InputTokenEntity inputToken)
+    {
+        inputToken.project_id = _projectId;
+        var result = await _supabaseClient.From<InputTokenEntity>().Insert(inputToken, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted input token");
+    }
+
+    /*
+     * Output tokens
+     */
+    
+    public async Task<List<OutputTokenEntity>> GetAllOutputTokens()
+    {
+        var result = await _supabaseClient.From<OutputTokenEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<OutputTokenEntity>> GetOutputTokensByProjectId(int projectId)
+    {
+        var result = await _supabaseClient
+            .From<OutputTokenEntity>()
+            .Select("*")
+            .Where(x => x.project_id == projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<OutputTokenEntity> GetOutputTokenById(int id)
+    {
+        var result = await _supabaseClient
+            .From<OutputTokenEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Get();
+        return result.Models.FirstOrDefault() ?? throw new Exception("Could not get output token by ID");
+    }
+
+    public async Task<List<OutputTokenEntity>> GetOutputTokensByStageId(int stageId)
+    {
+        var result = await _supabaseClient
+            .From<OutputTokenEntity>()
+            .Select("*")
+            .Where(x => x.stage_id == stageId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<int> AddOutputToken(OutputTokenEntity outputToken)
+    {
+        outputToken.project_id = _projectId;
+        var result = await _supabaseClient.From<OutputTokenEntity>().Insert(outputToken, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted output token");
+    }
+
+    /*
+     * Constants
+     */
+
+    public async Task<List<ConstantEntity>> GetAllConstants()
+    {
+        var result = await _supabaseClient.From<ConstantEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<ConstantEntity>> GetConstantsByProjectId(int projectId)
+    {
+        var result = await _supabaseClient
+            .From<ConstantEntity>()
+            .Select("*")
+            .Where(x => x.project_id == projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<ConstantEntity> GetConstantById(int id)
+    {
+        var result = await _supabaseClient
+            .From<ConstantEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Get();
+        return result.Models.FirstOrDefault() ?? throw new Exception("Could not get constant by ID");
+    }
+
+    public async Task<int> AddConstant(ConstantEntity constant)
+    {
+        constant.project_id = _projectId;
+        var result = await _supabaseClient.From<ConstantEntity>().Insert(constant, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted constant");
+    }
+
+    /*
+     * Substitutions
+     */
+    
+    public async Task<List<SubstitutionEntity>> GetAllSubstitutions()
+    {
+        var result = await _supabaseClient.From<SubstitutionEntity>().Select("*").Get();
+        return result.Models;
+    }
+
+    public async Task<List<SubstitutionEntity>> GetSubstitutionsByProjectId(int projectId)
+    {
+        var result = await _supabaseClient
+            .From<SubstitutionEntity>()
+            .Select("*")
+            .Where(x => x.project_id == projectId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<SubstitutionEntity> GetSubstitutionById(int id)
+    {
+        var result = await _supabaseClient
+            .From<SubstitutionEntity>()
+            .Select("*")
+            .Where(x => x.id == id)
+            .Get();
+        return result.Models.FirstOrDefault() ?? throw new Exception("Could not get substitution by ID");
+    }
+
+    public async Task<List<SubstitutionEntity>> GetSubstitutionsByTargetStageId(int stageId)
+    {
+        var result = await _supabaseClient
+            .From<SubstitutionEntity>()
+            .Select("*")
+            .Where(x => x.target_stage_id == stageId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<List<SubstitutionEntity>> GetSubstitutionsBySourceStageId(int stageId)
+    {
+        var result = await _supabaseClient
+            .From<SubstitutionEntity>()
+            .Select("*")
+            .Where(x => x.source_stage_id == stageId)
+            .Get();
+        return result.Models;
+    }
+
+    public async Task<int> AddSubstitution(SubstitutionEntity substitution)
+    {
+        substitution.project_id = _projectId;
+        var result = await _supabaseClient.From<SubstitutionEntity>().Insert(substitution, _insertOptions);
+        return result.Models.First().id ?? throw new Exception("Could not get ID of inserted substitution");
     }
 }
