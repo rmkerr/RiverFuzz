@@ -26,7 +26,7 @@ export default function SingleRun() {
     }
     // Only run query once user is logged in.
     if (user) loadData()
-  }, [user, router.isReady])
+  }, [user, router.isReady, supabaseClient, router.query])
 
   useEffect(() => {
     async function loadData() {

@@ -27,7 +27,7 @@ export default function SingleBehavior() {
     }
     // Only run query once user is logged in.
     if (user) loadData()
-  }, [user, router.isReady])
+  }, [user, router.isReady, supabaseClient, router.query])
 
   if (!user || !behaviorData || behaviorData.length == 0)
     return (

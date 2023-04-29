@@ -7,7 +7,7 @@ import { Container, Title } from '@mantine/core'
 import { RunsTable } from '@/components/RunsTable'
 import { Breadcrumbs, Anchor } from '@mantine/core';
 import { EndpointsTable } from '@/components/EndpointsTable'
-import { Project, Run, Endpoint } from '@/utilities/friendly.types'
+import { Run, Endpoint } from '@/utilities/friendly.types'
 
 export default function SingleProject() {
   const supabaseClient = useSupabaseClient<Database>()
@@ -39,7 +39,7 @@ export default function SingleProject() {
     }
     // Only run query once user is logged in.
     if (user) loadData()
-  }, [user, router.isReady])
+  }, [user, router.isReady, supabaseClient, router.query])
 
   if (!user)
     return (
