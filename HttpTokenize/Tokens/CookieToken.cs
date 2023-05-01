@@ -12,6 +12,7 @@ namespace HttpTokenize.Tokens
         public string Value { get; }
 
         public Types SupportedTypes { get; }
+        public string Location => TokenLocation.HeaderCookie;
 
         public CookieToken(string name, string value, Types supported)
         {

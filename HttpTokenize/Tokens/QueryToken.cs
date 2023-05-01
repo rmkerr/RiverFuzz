@@ -20,6 +20,7 @@ namespace HttpTokenize
         public string Name { get; }
         public string Value { get; }
         public Types SupportedTypes { get; }
+        public string Location => TokenLocation.Query;
 
         public void ReplaceValue(Request request, string value)
         {

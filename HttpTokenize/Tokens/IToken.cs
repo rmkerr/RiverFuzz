@@ -25,11 +25,24 @@ namespace HttpTokenize.Tokens
         Url = 2
     };
 
+    public static class TokenLocation
+    {
+        public const string Header = "header";
+        public const string HeaderCookie = "header_cookie";
+        public const string BodyJson = "body_json";
+        public const string BodyFormUrl = "body_form_url";
+        public const string Query = "url_query";
+        public const string Url = "url_path";
+        public const string ConstantValue = "constant_value";
+    }
+
     public interface IToken
     {
         public string Name { get; }
         public string Value { get; }
         public Types SupportedTypes { get; }
+        public string Location { get; }
+        
 
         // These all modify the actual request.
         public void ReplaceValue(Request request, string value);

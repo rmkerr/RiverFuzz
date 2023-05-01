@@ -11,6 +11,7 @@ namespace HttpTokenize.Tokens
         public string Name { get; }
         public string Value { get; }
         public Types SupportedTypes { get; }
+        public string Location => TokenLocation.Header;
 
         public BearerToken(string token)
         {

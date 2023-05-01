@@ -1,5 +1,6 @@
 using System;
 using HttpTokenize;
+using HttpTokenize.Tokens;
 using Population;
 using SupabaseConnector;
 using Database.Entities;
@@ -92,8 +93,30 @@ namespace Fuzz.Output
             entity.response_body = sequence.GetResponses()[index].Content;
             entity.id = await _client.AddBehaviorStage(entity);
 
+            await SaveOuputTokens(entity.id ?? 0, sequence, entity.stage_index);
+
             return entity;
         }
 
+        public async Task<List<OutputTokenEntity>> SaveOuputTokens(int stageId, RequestSequence sequence, int stageIndex)
+        {
+            List<OutputTokenEntity> entities = new List<OutputTokenEntity>();
+            Console.WriteLine($"Stage id: {stageId}");
+            Console.WriteLine($"Stage index {stageIndex}");
+            Console.WriteLine($"Stage count {sequence.StageCount()}");
+            Console.WriteLine($"Result count {sequence.GetResults().Count}");
+            Console.WriteLine($"Token count {sequence.GetResults()[stageIndex].Count()}");
+            foreach (IToken token in sequence.GetResults()[stageIndex+1])
+            {
+                OutputTokenEntity entity = new OutputTokenEntity();
+                entity.stage_id = stageId;
+                entity.name = token.Name;
+                entity.location = token.Location;
+                entity.example_value = "Not implemented yet";
+                entity.id = await _client.AddOutputToken(entity);
+                entities.Add(entity);
+            }
+            return entities;
+        }
     }
 }

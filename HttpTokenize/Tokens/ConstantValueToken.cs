@@ -17,6 +17,7 @@ namespace HttpTokenize.Tokens
         public string Value { get; }
 
         public Types SupportedTypes { get; }
+        public string Location => TokenLocation.ConstantValue;
 
         // TODO: This may actually need an implementation.
         public IToken? FindClosestEquivalent(TokenCollection tokens)

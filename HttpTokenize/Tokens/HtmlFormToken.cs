@@ -19,6 +19,7 @@ namespace HttpTokenize.Tokens
         public string Value { get; }
 
         public Types SupportedTypes { get; }
+        public string Location => TokenLocation.BodyFormUrl;
 
         public void DeleteToken(Request request)
         {

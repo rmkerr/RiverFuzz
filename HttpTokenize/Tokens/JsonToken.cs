@@ -21,6 +21,7 @@ namespace HttpTokenize.Tokens
         public string Value { get; }
         public string Path { get; }
         public Types SupportedTypes { get; }
+        public string Location => TokenLocation.BodyJson;
 
         public void DeleteToken(Request request)
         {
